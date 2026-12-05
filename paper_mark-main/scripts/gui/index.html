@@ -58,9 +58,6 @@
   .hint .chip:hover{background:#e2e7f0}
 
   #out{margin-top:22px}
-  #pendingAll{margin-top:22px}
-  .reviews li.clickable{cursor:pointer}
-  .reviews li.clickable:hover{background:#fafbfd}
 
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -188,7 +185,6 @@
     <button id="go">查询</button>
   </div>
   <div class="hint" id="hint"></div>
-  <div id="pendingAll"></div>
 
   <div id="out"></div>
 </div>
@@ -344,7 +340,7 @@ function watch(number, only){
   out.innerHTML = `
     <div class="card">
       <div class="head"><h2>第 ${number} 份卷</h2>
-        <span class="badge">${only === 'fill' ? '补评填空' : '整卷重批中'}</span></div>
+        <span class="badge">${only === 'fill' ? '补评填空' : '批改中'}</span></div>
       <div class="progress">
         <div class="stage"><b id="stage">准备</b><span id="pct">0%</span></div>
         <div class="bar"><i id="pbar"></i></div>
@@ -415,30 +411,6 @@ input.addEventListener('keydown', e => { if (e.key === 'Enter') query(true); });
       el.onclick = () => { input.value = el.dataset.no; query(true); };
     });
   }catch(e){ $('#hint').textContent = '无法读取卷列表'; }
-  // 首页额外列出所有未出结果的题，供后期人工复核
-  if (!params.get('no')){
-    try{
-      const p = await (await fetch('/api/pending')).json();
-      const items = p.items || [];
-      if (items.length){
-        $('#pendingAll').innerHTML = `
-          <div class="card">
-            <div class="head"><h2>待人工复核清单</h2><span class="badge warn">${items.length} 题</span></div>
-            <ul class="reviews">
-              ${items.map(i => `<li class="clickable" data-no="${i.paper}">
-                <span class="rno">卷 ${i.paper}</span>
-                <span class="rtag">第 ${i.no} 题 · ${i.section}</span>
-                <span class="rwhy">${i.reason}</span>
-              </li>`).join('')}
-            </ul>
-            <div class="note">这些题没有分数、不计入总分。点击任一行打开该卷；清单一同写在每份卷运行目录的 pending_review.json。</div>
-          </div>`;
-        $('#pendingAll').querySelectorAll('li').forEach(li => {
-          li.onclick = () => { input.value = li.dataset.no; query(false); };
-        });
-      }
-    }catch(e){ /* 清单读不到不影响主流程 */ }
-  }
   // 带 ?no= 打开只展示上次结果，避免刷新页面也扣一次 API 费用
   if (params.get('no')){ input.value = params.get('no'); display(Number(params.get('no')), false); }
 })();
