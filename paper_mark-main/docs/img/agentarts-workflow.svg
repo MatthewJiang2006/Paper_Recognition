@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="664" viewBox="0 0 1200 664" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa8bb"/>
+    </marker>
+    <filter id="soft" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#1b2a41" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="664" fill="#f6f8fb"/>
+  <rect width="1200" height="44" fill="#ffffff"/>
+  <line x1="0" y1="44" x2="1200" y2="44" stroke="#e3e9f1" stroke-width="1"/>
+  <rect x="24" y="15" width="15" height="15" rx="4" fill="#7c5cff"/>
+  <text x="49" y="28" font-size="14" font-weight="600" fill="#16202e">华为云智果 AgentArts · 主观题工作流（Q15–Q19）</text>
+  <text x="1176" y="28" font-size="11" fill="#6b7b8f" text-anchor="end">workflow 1796482307864 · cn-southwest-2</text>
+
+  <!-- ============ 节点 ============ -->
+  <!-- N01 -->
+  <g>
+    <rect x="48" y="96" width="248" height="112" rx="10" fill="#ffffff" stroke="#dfe6ef" stroke-width="1.2" filter="url(#soft)"/>
+    <rect x="48" y="96" width="4" height="112" rx="2" fill="#0ea5e9"/>
+    <text x="68" y="122" font-size="11" font-family="Noto Sans Mono CJK SC, monospace" fill="#94a3b8">N01</text>
+    <text x="280" y="122" font-size="10" fill="#0ea5e9" text-anchor="end">代码节点</text>
+    <text x="68" y="146" font-size="14" font-weight="600" fill="#16202e">输入校验</text>
+    <text x="68" y="168" font-size="11" fill="#4a5b70">5 张裁图、题目 ID、试卷哈希齐全</text>
+    <text x="68" y="186" font-size="11" fill="#4a5b70">缺图或尺寸异常直接拒绝，不进判分</text>
+  </g>
+
+  <!-- N02 -->
+  <g>
+    <rect x="328" y="96" width="248" height="112" rx="10" fill="#ffffff" stroke="#dfe6ef" stroke-width="1.2" filter="url(#soft)"/>
+    <rect x="328" y="96" width="4" height="112" rx="2" fill="#7c5cff"/>
+    <text x="348" y="122" font-size="11" font-family="Noto Sans Mono CJK SC, monospace" fill="#94a3b8">N02</text>
+    <text x="560" y="122" font-size="10" fill="#7c5cff" text-anchor="end">LLM · 豆包</text>
+    <text x="348" y="146" font-size="14" font-weight="600" fill="#16202e">盲读（只转写）</text>
+    <text x="348" y="168" font-size="11" fill="#4a5b70">只看图，不给题目、不给参考答案</text>
+    <text x="348" y="186" font-size="11" fill="#4a5b70">逐行输出位置与原文，不做任何演算</text>
+  </g>
+
+  <!-- N03 -->
+  <g>
+    <rect x="608" y="96" width="248" height="112" rx="10" fill="#ffffff" stroke="#dfe6ef" stroke-width="1.2" filter="url(#soft)"/>
+    <rect x="608" y="96" width="4" height="112" rx="2" fill="#0ea5e9"/>
+    <text x="628" y="122" font-size="11" font-family="Noto Sans Mono CJK SC, monospace" fill="#94a3b8">N03</text>
+    <text x="840" y="122" font-size="10" fill="#0ea5e9" text-anchor="end">代码节点</text>
+    <text x="628" y="146" font-size="14" font-weight="600" fill="#16202e">转写切行与证据编号</text>
+    <text x="628" y="168" font-size="11" fill="#4a5b70">切成可引用行 r1、r2…，公式归一化</text>
+    <text x="628" y="186" font-size="11" fill="#4a5b70">行号即后级证据 ID，可回溯原图</text>
+  </g>
+
+  <!-- N03C -->
+  <g>
+    <rect x="888" y="96" width="248" height="112" rx="10" fill="#ffffff" stroke="#dfe6ef" stroke-width="1.2" filter="url(#soft)"/>
+    <rect x="888" y="96" width="4" height="112" rx="2" fill="#0ea5e9"/>
+    <text x="908" y="122" font-size="11" font-family="Noto Sans Mono CJK SC, monospace" fill="#94a3b8">N03C</text>
+    <text x="1120" y="122" font-size="10" fill="#0ea5e9" text-anchor="end">代码节点</text>
+    <text x="908" y="146" font-size="14" font-weight="600" fill="#16202e">评分资料组装</text>
+    <text x="908" y="168" font-size="11" fill="#4a5b70">题干 + 参考答案 + 固定评分细则</text>
+    <text x="908" y="186" font-size="11" fill="#4a5b70">按小问边界拼成判分上下文</text>
+  </g>
+
+  <!-- N04 -->
+  <g>
+    <rect x="328" y="316" width="248" height="112" rx="10" fill="#ffffff" stroke="#dfe6ef" stroke-width="1.2" filter="url(#soft)"/>
+    <rect x="328" y="316" width="4" height="112" rx="2" fill="#7c5cff"/>
+    <text x="348" y="342" font-size="11" font-family="Noto Sans Mono CJK SC, monospace" fill="#94a3b8">N04</text>
+    <text x="560" y="342" font-size="10" fill="#7c5cff" text-anchor="end">LLM · GLM</text>
+    <text x="348" y="366" font-size="14" font-weight="600" fill="#16202e">按给分点判分</text>
+    <text x="348" y="388" font-size="11" fill="#4a5b70">每点返回分值 + 引用行号 + 一句理由</text>
+    <text x="348" y="406" font-size="11" fill="#4a5b70">不得超该点上限，不得跨小问引用</text>
+  </g>
+
+  <!-- N05 -->
+  <g>
+    <rect x="608" y="316" width="248" height="112" rx="10" fill="#ffffff" stroke="#dfe6ef" stroke-width="1.2" filter="url(#soft)"/>
+    <rect x="608" y="316" width="4" height="112" rx="2" fill="#0ea5e9"/>
+    <text x="628" y="342" font-size="11" font-family="Noto Sans Mono CJK SC, monospace" fill="#94a3b8">N05</text>
+    <text x="840" y="342" font-size="10" fill="#0ea5e9" text-anchor="end">代码节点</text>
+    <text x="628" y="366" font-size="14" font-weight="600" fill="#16202e">证据校验（硬门槛）</text>
+    <text x="628" y="388" font-size="11" fill="#4a5b70">分值整数且在区间内；正分须引本小问</text>
+    <text x="628" y="406" font-size="11" fill="#4a5b70">越界、编造或跨小问即驳回，整题重试</text>
+  </g>
+
+  <!-- N06 -->
+  <g>
+    <rect x="888" y="316" width="248" height="112" rx="10" fill="#ffffff" stroke="#dfe6ef" stroke-width="1.2" filter="url(#soft)"/>
+    <rect x="888" y="316" width="4" height="112" rx="2" fill="#0ea5e9"/>
+    <text x="908" y="342" font-size="11" font-family="Noto Sans Mono CJK SC, monospace" fill="#94a3b8">N06</text>
+    <text x="1120" y="342" font-size="10" fill="#0ea5e9" text-anchor="end">代码节点</text>
+    <text x="908" y="366" font-size="14" font-weight="600" fill="#16202e">小问加总</text>
+    <text x="908" y="388" font-size="11" fill="#4a5b70">小问求和成题分，附失败点与尝试次数</text>
+    <text x="908" y="406" font-size="11" fill="#4a5b70">题分由代码算，不采信模型自报总分</text>
+  </g>
+
+  <!-- 结果 -->
+  <g>
+    <rect x="862" y="476" width="300" height="88" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/>
+    <text x="882" y="504" font-size="13" font-weight="600" fill="#312e81">返回客户端的结构化结果</text>
+    <text x="882" y="526" font-size="11" fill="#3f4a6b">题分 · 逐点分值 · 证据行号 · 理由</text>
+    <text x="882" y="546" font-size="11" fill="#3f4a6b">status = ok / incomplete · 尝试次数</text>
+  </g>
+
+  <!-- ============ 连线 ============ -->
+  <g stroke="#9aa8bb" stroke-width="1.6" fill="none" marker-end="url(#arw)">
+    <path d="M296,152 H324"/>
+    <path d="M576,152 H604"/>
+    <path d="M856,152 H884"/>
+    <path d="M1012,208 V262 H452 V312"/>
+    <path d="M576,372 H604"/>
+    <path d="M856,372 H884"/>
+    <path d="M1012,428 V472"/>
+  </g>
+
+  <text x="48" y="602" font-size="11" fill="#6b7b8f">主观题一轮完整判分（5 题）即在这个工作流里跑完；本机只做签名调用、结构校验与落盘，不参与判分。</text>
+  <text x="48" y="624" font-size="11" fill="#6b7b8f">豆包与 GLM 是平台侧的两个独立部署，互不可见对方的上下文：读题的不知道答案，判分的看不到原图。</text>
+</svg>
