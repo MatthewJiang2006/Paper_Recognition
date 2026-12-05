@@ -1,0 +1,30 @@
+# 凭据（绝不入库）
+.env
+*.key
+*.pem
+
+# 运行时与原始数据（体积大、含考生笔迹，仅留本机）
+runtime/
+data/
+
+# 评分工件与缓存
+**/.cache/
+**/outputs/
+**/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 本机编译的双击启动器（源码 scripts/gui_launcher.c 已入库）
+启动阅卷界面
+
+# 编辑器 / 工具痕迹
+.workbuddy/
+.DS_Store
+*.bak
+*.bak-*
+*.tmp

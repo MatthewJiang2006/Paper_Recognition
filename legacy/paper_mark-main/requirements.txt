@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+# PaperMark 第一阶段依赖（Python 3.11）
+#
+# PyTorch 需按 CUDA 版本单独安装，不写死在这里，推荐命令（CUDA 12.8 / sm_120）：
+#   pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+# torchvision 仅在需要图像变换扩展时安装，本阶段未使用。
+# ---------------------------------------------------------------------------
+
+# 模型与推理
+transformers==4.57.6
+accelerate>=1.10.0
+huggingface_hub>=0.34.0
+safetensors>=0.4.5
+
+# 图像
+Pillow>=10.4.0
+
+# 配置与界面
+python-dotenv>=1.0.1
+gradio>=5.0.0
+
+# 测试
+pytest>=8.0.0
+
+# 可选：官方图像处理工具（仅在选择 qwen-vl-utils 流程时需要）
+# qwen-vl-utils>=0.0.14

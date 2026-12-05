@@ -1,0 +1,14 @@
+{
+  "_readme": "choice 模块的冻结指纹。改动任何文件后本文件会失配，用 tools/verify_freeze.py 校验。重新生成用 --update。",
+  "module": "choice",
+  "version": "1.4",
+  "tag": "choice-v1.4",
+  "file_count": 5,
+  "files": {
+    "README.md": "28f4b38bec0b70972857ef564d40bdeda2795d3f009511451d37845aa0234d6f",
+    "__init__.py": "61fe2c0b5a6becab9be6282ed43f1d1df3859f1bc255ee4c8f2afefd057b4b6c",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_choice.py": "80af2e67ce8850b32627f57eac432f1b1646892d5749d522a847ba561bbfbe8c",
+    "tools/verify_freeze.py": "7cef8ad5b03b443ff925750d0a8f360faa5053f7468df7eb0524da6112083836"
+  }
+}

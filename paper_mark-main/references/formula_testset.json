@@ -1,0 +1,2746 @@
+{
+  "version": "v1",
+  "frozen": true,
+  "note": "独立公式测试集：学生与训练/评测/诊断集完全不交叠，冻结后不用于调参。",
+  "count": 104,
+  "students": [
+    "1019",
+    "1024",
+    "1089",
+    "134",
+    "138",
+    "168",
+    "180",
+    "195",
+    "221",
+    "245",
+    "252",
+    "269",
+    "27",
+    "339",
+    "348",
+    "363",
+    "367",
+    "381",
+    "384",
+    "461",
+    "498",
+    "595",
+    "610",
+    "629",
+    "744",
+    "833",
+    "841",
+    "896",
+    "899",
+    "933"
+  ],
+  "items": [
+    {
+      "id": "t1024_p1c3_b03s1",
+      "student": "1024",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1530,
+        326,
+        1721,
+        383
+      ],
+      "size": [
+        191,
+        57
+      ],
+      "ink": 1313,
+      "shift": [
+        -2.64,
+        0.25
+      ],
+      "image": "outputs/formula_testset/lines/t1024_p1c3_b03s1.png",
+      "prior_block": 13,
+      "gold": "\\overrightarrow{CD}=\\frac{2}{3}\\overrightarrow{CB}+\\frac{1}{3}\\overrightarrow{CA}",
+      "status": "verified",
+      "note": "",
+      "sha256": "d2b7918dde7b68f1f22c8c939ec89c8cd7586897b55b362c8e65e58f3a2bd9eb"
+    },
+    {
+      "id": "t1024_p1c3_b04s1",
+      "student": "1024",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1519,
+        369,
+        1782,
+        444
+      ],
+      "size": [
+        263,
+        75
+      ],
+      "ink": 2094,
+      "shift": [
+        -2.64,
+        0.25
+      ],
+      "image": "outputs/formula_testset/lines/t1024_p1c3_b04s1.png",
+      "prior_block": 9,
+      "gold": "|\\overrightarrow{CD}|^2=\\frac{4}{9}a^2+\\frac{4}{9}b^2+\\frac{4}{9}ab",
+      "status": "uncertain",
+      "note": "第二项系数有涂改，4/9 与 1/9 两可",
+      "sha256": "ae682934d0d428aaea310f020d3bb5a4281523e048a28617a9bead4016520f1b"
+    },
+    {
+      "id": "t1024_p1c3_b05s1",
+      "student": "1024",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1579,
+        444,
+        1757,
+        494
+      ],
+      "size": [
+        178,
+        50
+      ],
+      "ink": 1123,
+      "shift": [
+        -2.64,
+        0.25
+      ],
+      "image": "outputs/formula_testset/lines/t1024_p1c3_b05s1.png",
+      "prior_block": 9,
+      "gold": "=\\frac{1}{9}(4a^2+b^2+4ab)",
+      "status": "verified",
+      "note": "承接上一行，保留前导等号",
+      "sha256": "ae45906dfbc58f2ca293c6ccbba10b14d11db62474f82dcbd2529d200a3ee072"
+    },
+    {
+      "id": "t1024_p1c3_b06s1",
+      "student": "1024",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1530,
+        514,
+        1753,
+        570
+      ],
+      "size": [
+        223,
+        56
+      ],
+      "ink": 1373,
+      "shift": [
+        -2.64,
+        0.25
+      ],
+      "image": "outputs/formula_testset/lines/t1024_p1c3_b06s1.png",
+      "prior_block": 1,
+      "gold": "c^2=a^2+b^2-2ab\\cdot\\cos C",
+      "status": "verified",
+      "note": "",
+      "sha256": "6c939e027bced4f5c026e8bacd30aae660c635e7915722cd95ab8bc1c86c9a91"
+    },
+    {
+      "id": "t134_p1c3_b04s1",
+      "student": "134",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1520,
+        424,
+        1647,
+        469
+      ],
+      "size": [
+        127,
+        45
+      ],
+      "ink": 768,
+      "shift": [
+        1.31,
+        -0.37
+      ],
+      "image": "outputs/formula_testset/lines/t134_p1c3_b04s1.png",
+      "prior_block": 9,
+      "gold": "\\therefore\\angle DCB=\\frac{\\pi}{6}",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "61c118e4d755ed66898137ae6c52f5b86769f9259207c8adcf6bdcee1069eba2"
+    },
+    {
+      "id": "t245_p1c2_b01s1",
+      "student": "245",
+      "page": 1,
+      "col": 2,
+      "box": [
+        844,
+        534,
+        1264,
+        593
+      ],
+      "size": [
+        420,
+        59
+      ],
+      "ink": 2340,
+      "shift": [
+        -0.13,
+        1.18
+      ],
+      "image": "outputs/formula_testset/lines/t245_p1c2_b01s1.png",
+      "prior_block": 11,
+      "gold": "\\because 0.75>0.1+0.15+0.35,\\ 0.75<0.1+0.15+0.35+0.3",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "7001515ad3728663ee33f434f1ecd9cd40dd7a9e65a5936489b2dab89abca44e"
+    },
+    {
+      "id": "t245_p1c3_b01s1",
+      "student": "245",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1483,
+        181,
+        1716,
+        233
+      ],
+      "size": [
+        233,
+        52
+      ],
+      "ink": 1322,
+      "shift": [
+        -0.36,
+        -0.19
+      ],
+      "image": "outputs/formula_testset/lines/t245_p1c3_b01s1.png",
+      "prior_block": 30,
+      "gold": "(1)\\ \\because CD=BD=\\frac{1}{2}AD",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "95f99d26c9b736d18ef1252bacc3f6ab996391a99481b80c375da55341d2fd0d"
+    },
+    {
+      "id": "t245_p1c3_b03s1",
+      "student": "245",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1552,
+        323,
+        1697,
+        370
+      ],
+      "size": [
+        145,
+        47
+      ],
+      "ink": 1025,
+      "shift": [
+        -0.36,
+        -0.19
+      ],
+      "image": "outputs/formula_testset/lines/t245_p1c3_b03s1.png",
+      "prior_block": 13,
+      "gold": "\\cos\\angle BDC=\\frac{2-a^2}{2}",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "338ef5bce30bf05697b8d3cc7374c992fb695945275c114aaaf4c28daa5d4089"
+    },
+    {
+      "id": "t245_p1c3_b04s1",
+      "student": "245",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1528,
+        373,
+        1745,
+        416
+      ],
+      "size": [
+        217,
+        43
+      ],
+      "ink": 1290,
+      "shift": [
+        -0.36,
+        -0.19
+      ],
+      "image": "outputs/formula_testset/lines/t245_p1c3_b04s1.png",
+      "prior_block": 9,
+      "gold": "\\therefore\\cos\\angle ADC=-\\cos\\angle BDC",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "c61f5f0c64573122df0cc6efcc799c0bded49570ebb340046b49cc13441b424f"
+    },
+    {
+      "id": "t841_p1c2_b01s1",
+      "student": "841",
+      "page": 1,
+      "col": 2,
+      "box": [
+        833,
+        545,
+        1110,
+        610
+      ],
+      "size": [
+        277,
+        65
+      ],
+      "ink": 1747,
+      "shift": [
+        0.32,
+        -0.17
+      ],
+      "image": "outputs/formula_testset/lines/t841_p1c2_b01s1.png",
+      "prior_block": 7,
+      "gold": "75\\%=\\frac{15}{30}\\times10+80=85",
+      "status": "uncertain",
+      "note": "首项 75% 后的符号为“：”还是“=”不清",
+      "sha256": "7560e77828e12f96e32046fbf4e4323802ed22818c10bb5be2fc3b106c1c07d4"
+    },
+    {
+      "id": "t841_p1c3_b05s1",
+      "student": "841",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1501,
+        657,
+        1678,
+        711
+      ],
+      "size": [
+        177,
+        54
+      ],
+      "ink": 974,
+      "shift": [
+        1.0,
+        -0.14
+      ],
+      "image": "outputs/formula_testset/lines/t841_p1c3_b05s1.png",
+      "prior_block": 6,
+      "gold": "\\cos\\angle BCA=-\\frac{1}{2}",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "d18cf994a954e2913209c46e64ebb0763ba1c43cb1eeb6fdbe5d2fd8275770ee"
+    },
+    {
+      "id": "t27_p1c3_b02s1",
+      "student": "27",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1480,
+        223,
+        1672,
+        323
+      ],
+      "size": [
+        192,
+        100
+      ],
+      "ink": 2348,
+      "shift": [
+        1.09,
+        -0.49
+      ],
+      "image": "outputs/formula_testset/lines/t27_p1c3_b02s1.png",
+      "prior_block": 13,
+      "gold": "\\frac{\\frac{2}{3}C}{\\sin(\\frac{2\\pi}{3}-B)}=\\frac{\\frac{1}{3}C}{\\sin A}",
+      "status": "uncertain",
+      "note": "分母括号内 2π/3−B 笔迹潦草 ｜ id 由位置校正",
+      "sha256": "d35d01e147372a91f93c2a941f661acc90981a59e64734c4fc4951dfa7b81fca"
+    },
+    {
+      "id": "t27_p1c3_b03s1",
+      "student": "27",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1522,
+        314,
+        1720,
+        363
+      ],
+      "size": [
+        198,
+        49
+      ],
+      "ink": 924,
+      "shift": [
+        1.09,
+        -0.49
+      ],
+      "image": "outputs/formula_testset/lines/t27_p1c3_b03s1.png",
+      "prior_block": 13,
+      "gold": "\\therefore CD=BD",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "2cf15c0dc696040c3ad8d834d1e78841ed4fc16724c6af2348938b245397e559"
+    },
+    {
+      "id": "t27_p1c3_b04s1",
+      "student": "27",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1536,
+        348,
+        1730,
+        404
+      ],
+      "size": [
+        194,
+        56
+      ],
+      "ink": 1568,
+      "shift": [
+        1.09,
+        -0.49
+      ],
+      "image": "outputs/formula_testset/lines/t27_p1c3_b04s1.png",
+      "prior_block": 13,
+      "gold": "\\therefore\\angle DBC=\\angle DCB",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "9ad5ae4fe127dc42a0d3433144caba75492d788b1fd852d9e64bc11ed06ef605"
+    },
+    {
+      "id": "t27_p1c3_b05s1",
+      "student": "27",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1555,
+        393,
+        1729,
+        447
+      ],
+      "size": [
+        174,
+        54
+      ],
+      "ink": 1163,
+      "shift": [
+        1.09,
+        -0.49
+      ],
+      "image": "outputs/formula_testset/lines/t27_p1c3_b05s1.png",
+      "prior_block": 9,
+      "gold": "\\therefore A=\\pi-(B+C)",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "3b97abdbf9a7e3e6d4422c6845faa4a6e2872eb9ced3dfc6545b471992a09622"
+    },
+    {
+      "id": "t195_p1c3_b02s1",
+      "student": "195",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1509,
+        268,
+        1909,
+        316
+      ],
+      "size": [
+        400,
+        48
+      ],
+      "ink": 2134,
+      "shift": [
+        0.39,
+        -0.82
+      ],
+      "image": "outputs/formula_testset/lines/t195_p1c3_b02s1.png",
+      "prior_block": 13,
+      "gold": "\\text{设：}\\cos\\angle BDC=m,\\ \\text{则}\\cos\\angle ADC=-m",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "d07174b8d95fcabf6110d8c0c17acd296d7643b9ec5399051b4f5ec6cdc81f5a"
+    },
+    {
+      "id": "t195_p1c3_b03s1",
+      "student": "195",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1552,
+        306,
+        1719,
+        352
+      ],
+      "size": [
+        167,
+        46
+      ],
+      "ink": 967,
+      "shift": [
+        0.39,
+        -0.82
+      ],
+      "image": "outputs/formula_testset/lines/t195_p1c3_b03s1.png",
+      "prior_block": 13,
+      "gold": "CD=BD=\\frac{1}{2}AD",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "ef63febbb501970bb69271a1827a7a27c8b94c61c47c445d3b69a6496d570eee"
+    },
+    {
+      "id": "t195_p1c3_b05s1",
+      "student": "195",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1510,
+        388,
+        1705,
+        435
+      ],
+      "size": [
+        195,
+        47
+      ],
+      "ink": 1018,
+      "shift": [
+        0.39,
+        -0.82
+      ],
+      "image": "outputs/formula_testset/lines/t195_p1c3_b05s1.png",
+      "prior_block": 9,
+      "gold": "\\therefore BD=x,\\ AD=2x",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "b076b66c121b2e6b403a3f5a25a251cd1e8166d99db8a53e2fadb331cfde7a18"
+    },
+    {
+      "id": "t461_p1c2_b01s1",
+      "student": "461",
+      "page": 1,
+      "col": 2,
+      "box": [
+        817,
+        479,
+        1190,
+        528
+      ],
+      "size": [
+        373,
+        49
+      ],
+      "ink": 1977,
+      "shift": [
+        0.08,
+        -1.19
+      ],
+      "image": "outputs/formula_testset/lines/t461_p1c2_b01s1.png",
+      "prior_block": 16,
+      "gold": "(1)\\ 1-(0.01+0.035+0.01)\\times10=0.45",
+      "status": "verified",
+      "note": "题号后有一处划掉的符号 ｜ id 由位置校正",
+      "sha256": "18adf0e24fa5ecf015ace5ae95d4a8055e11beb6d5415458021c3b2021a12d18"
+    },
+    {
+      "id": "t461_p1c3_b01s1",
+      "student": "461",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1480,
+        187,
+        1644,
+        248
+      ],
+      "size": [
+        164,
+        61
+      ],
+      "ink": 746,
+      "shift": [
+        0.93,
+        -0.99
+      ],
+      "image": "outputs/formula_testset/lines/t461_p1c3_b01s1.png",
+      "prior_block": 30,
+      "gold": "(1).\\ \\angle DCB=30^\\circ",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "b4203b698b7c8f384291b1d6da16e1a6d37e57b49fbf9fb471e94d0108733401"
+    },
+    {
+      "id": "t461_p1c3_b02s1",
+      "student": "461",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1524,
+        244,
+        1664,
+        292
+      ],
+      "size": [
+        140,
+        48
+      ],
+      "ink": 956,
+      "shift": [
+        0.93,
+        -0.99
+      ],
+      "image": "outputs/formula_testset/lines/t461_p1c3_b02s1.png",
+      "prior_block": 13,
+      "gold": "\\because AD=BD=2CD",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "9d533255bf8fec66ce0a89564390a7a48464de99da0666564b26fb2d2342b907"
+    },
+    {
+      "id": "t461_p1c3_b03s1",
+      "student": "461",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1527,
+        280,
+        1655,
+        327
+      ],
+      "size": [
+        128,
+        47
+      ],
+      "ink": 658,
+      "shift": [
+        0.93,
+        -0.99
+      ],
+      "image": "outputs/formula_testset/lines/t461_p1c3_b03s1.png",
+      "prior_block": 13,
+      "gold": "\\therefore\\angle BCD=90^\\circ",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "88a9c1b5f63788d1b5acde4336552d41a9b7907092a73fe61fc40ac2db045b5f"
+    },
+    {
+      "id": "t252_p1c2_b02s1",
+      "student": "252",
+      "page": 1,
+      "col": 2,
+      "box": [
+        904,
+        542,
+        1260,
+        626
+      ],
+      "size": [
+        356,
+        84
+      ],
+      "ink": 2307,
+      "shift": [
+        0.1,
+        0.06
+      ],
+      "image": "outputs/formula_testset/lines/t252_p1c2_b02s1.png",
+      "prior_block": 7,
+      "gold": "=5.5+9.75+26.25+25.5+9.5",
+      "status": "verified",
+      "note": "承接上行的加权求和 ｜ id 由位置校正",
+      "sha256": "eea6cfb357e0fe4b15d25a5a6efb75071c88dde02d83ee2f3728420da878d284"
+    },
+    {
+      "id": "t252_p1c3_b03s1",
+      "student": "252",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1543,
+        370,
+        1669,
+        425
+      ],
+      "size": [
+        126,
+        55
+      ],
+      "ink": 1028,
+      "shift": [
+        0.8,
+        -0.23
+      ],
+      "image": "outputs/formula_testset/lines/t252_p1c3_b03s1.png",
+      "prior_block": 9,
+      "gold": "\\angle DCB=\\angle B",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "5a77b956efa6f218aba9fbc88b1eff83c783514252967f846aada3bccea5031b"
+    },
+    {
+      "id": "t252_p1c3_b06s1",
+      "student": "252",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1552,
+        725,
+        1717,
+        786
+      ],
+      "size": [
+        165,
+        61
+      ],
+      "ink": 1297,
+      "shift": [
+        0.8,
+        -0.23
+      ],
+      "image": "outputs/formula_testset/lines/t252_p1c3_b06s1.png",
+      "prior_block": 6,
+      "gold": "\\Rightarrow CA=CB=1",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "fd63446d9992ec09ec2d3cbcb86f2758c6940b6ba121346f4c312bdb081816d2"
+    },
+    {
+      "id": "t1019_p1c3_b02s1",
+      "student": "1019",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1549,
+        218,
+        1780,
+        265
+      ],
+      "size": [
+        231,
+        47
+      ],
+      "ink": 1437,
+      "shift": [
+        -1.18,
+        -0.28
+      ],
+      "image": "outputs/formula_testset/lines/t1019_p1c3_b02s1.png",
+      "prior_block": 14,
+      "gold": "\\text{已知}\\ CD=BD=\\frac{1}{2}AD",
+      "status": "verified",
+      "note": "",
+      "sha256": "4fadb5d4829133893c254eef0cb7bebc78dd76fc3aa6b6a1157f1254dbbf241b"
+    },
+    {
+      "id": "t1019_p1c3_b04s1",
+      "student": "1019",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1547,
+        312,
+        1692,
+        355
+      ],
+      "size": [
+        145,
+        43
+      ],
+      "ink": 685,
+      "shift": [
+        -1.18,
+        -0.28
+      ],
+      "image": "outputs/formula_testset/lines/t1019_p1c3_b04s1.png",
+      "prior_block": 13,
+      "gold": "\\therefore DE=\\frac{1}{2}AD",
+      "status": "verified",
+      "note": "",
+      "sha256": "ea4be3346ce81dd3fc9d95382f94027e79218f21be28e10d7d27ecb6dcc98088"
+    },
+    {
+      "id": "t1019_p1c3_b05s1",
+      "student": "1019",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1546,
+        359,
+        1729,
+        401
+      ],
+      "size": [
+        183,
+        42
+      ],
+      "ink": 875,
+      "shift": [
+        -1.18,
+        -0.28
+      ],
+      "image": "outputs/formula_testset/lines/t1019_p1c3_b05s1.png",
+      "prior_block": 13,
+      "gold": "\\therefore CD=BD=DE",
+      "status": "verified",
+      "note": "",
+      "sha256": "0a7a32b3d87ef0e96700fa6d57091e2ddb58ed199097a281c4bc55cf1f353959"
+    },
+    {
+      "id": "t1019_p1c3_b06s1",
+      "student": "1019",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1548,
+        398,
+        1703,
+        443
+      ],
+      "size": [
+        155,
+        45
+      ],
+      "ink": 793,
+      "shift": [
+        -1.18,
+        -0.28
+      ],
+      "image": "outputs/formula_testset/lines/t1019_p1c3_b06s1.png",
+      "prior_block": 9,
+      "gold": "\\therefore\\angle BCE=90^\\circ",
+      "status": "verified",
+      "note": "",
+      "sha256": "744365a2e7a2ad5df99162039cdd078f2af3669eae6af81627be614eb94b5ba9"
+    },
+    {
+      "id": "t1019_p1c3_b07s1",
+      "student": "1019",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1550,
+        444,
+        1710,
+        489
+      ],
+      "size": [
+        160,
+        45
+      ],
+      "ink": 881,
+      "shift": [
+        -1.18,
+        -0.28
+      ],
+      "image": "outputs/formula_testset/lines/t1019_p1c3_b07s1.png",
+      "prior_block": 9,
+      "gold": "CD=DE=AE",
+      "status": "verified",
+      "note": "首字“又”潦草，未计",
+      "sha256": "de76f62854cc680d9e726bed62257656f39fbb70590c1d409cd6657801484915"
+    },
+    {
+      "id": "t1089_p1c3_b01s1",
+      "student": "1089",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1482,
+        196,
+        1828,
+        303
+      ],
+      "size": [
+        346,
+        107
+      ],
+      "ink": 3293,
+      "shift": [
+        -0.99,
+        1.29
+      ],
+      "image": "outputs/formula_testset/lines/t1089_p1c3_b01s1.png",
+      "prior_block": 14,
+      "gold": "\\cos\\angle DCB=\\frac{CD^2+BC^2-BD^2}{2CD\\cdot BC}",
+      "status": "verified",
+      "note": "",
+      "sha256": "923d18cc19a6be6b85f654b8d5b9d2fd7d2565825c80e88e754f5f647acb6da9"
+    },
+    {
+      "id": "t1089_p1c3_b02s1",
+      "student": "1089",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1549,
+        318,
+        1926,
+        387
+      ],
+      "size": [
+        377,
+        69
+      ],
+      "ink": 3104,
+      "shift": [
+        -0.99,
+        1.29
+      ],
+      "image": "outputs/formula_testset/lines/t1089_p1c3_b02s1.png",
+      "prior_block": 13,
+      "gold": "\\text{设}\\ CD,\\ BD\\ \\text{为}\\ x,\\ \\text{则}\\ AD\\ \\text{为}\\ 2x",
+      "status": "verified",
+      "note": "“AD”前有一处划掉的字",
+      "sha256": "334f3d3ba42fe568f915fe8a8f0e3de88015c707ebe6bd46e7b7a1d40ecb9a78"
+    },
+    {
+      "id": "t1089_p1c3_b03s1",
+      "student": "1089",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1550,
+        373,
+        1841,
+        432
+      ],
+      "size": [
+        291,
+        59
+      ],
+      "ink": 1830,
+      "shift": [
+        -0.99,
+        1.29
+      ],
+      "image": "outputs/formula_testset/lines/t1089_p1c3_b03s1.png",
+      "prior_block": 9,
+      "gold": "\\therefore AB=AD+DB=3x",
+      "status": "verified",
+      "note": "",
+      "sha256": "ac69d0f53ebfea1d53ccec5d8e2abdb54d3488a87a9e6061e98a7a8876905a5c"
+    },
+    {
+      "id": "t339_p1c2_b01s1",
+      "student": "339",
+      "page": 1,
+      "col": 2,
+      "box": [
+        843,
+        492,
+        1290,
+        541
+      ],
+      "size": [
+        447,
+        49
+      ],
+      "ink": 2409,
+      "shift": [
+        -0.4,
+        0.64
+      ],
+      "image": "outputs/formula_testset/lines/t339_p1c2_b01s1.png",
+      "prior_block": 11,
+      "gold": "\\text{解：(1)}\\ \\because m+n=0.1-0.035-0.01\\times2=0.045",
+      "status": "verified",
+      "note": "",
+      "sha256": "b6f4d64ee7019fb03de53b06b7f97f6771c4007488a0a2412f807c481d8f0ffe"
+    },
+    {
+      "id": "t339_p1c2_b02s1",
+      "student": "339",
+      "page": 1,
+      "col": 2,
+      "box": [
+        939,
+        534,
+        1188,
+        580
+      ],
+      "size": [
+        249,
+        46
+      ],
+      "ink": 1418,
+      "shift": [
+        -0.4,
+        0.64
+      ],
+      "image": "outputs/formula_testset/lines/t339_p1c2_b02s1.png",
+      "prior_block": 11,
+      "gold": "\\text{又}\\because m=2n,\\ \\text{即}\\ 3n=0.045",
+      "status": "uncertain",
+      "note": "字号偏小，m/3 形近",
+      "sha256": "3db4deb4f2bb8cd81c46a9dd06b2bfc891a4b8db8356e8861a8f7b23fa87caab"
+    },
+    {
+      "id": "t339_p1c2_b03s1",
+      "student": "339",
+      "page": 1,
+      "col": 2,
+      "box": [
+        952,
+        576,
+        1155,
+        618
+      ],
+      "size": [
+        203,
+        42
+      ],
+      "ink": 988,
+      "shift": [
+        -0.4,
+        0.64
+      ],
+      "image": "outputs/formula_testset/lines/t339_p1c2_b03s1.png",
+      "prior_block": 4,
+      "gold": "\\therefore n=0.015,\\ m=0.03",
+      "status": "verified",
+      "note": "",
+      "sha256": "f2d254193145c8e77ca501f5fe46a77a34832932da44690345a41ab04a826a91"
+    },
+    {
+      "id": "t339_p1c3_b02s1",
+      "student": "339",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1531,
+        318,
+        1838,
+        393
+      ],
+      "size": [
+        307,
+        75
+      ],
+      "ink": 2775,
+      "shift": [
+        0.25,
+        -0.55
+      ],
+      "image": "outputs/formula_testset/lines/t339_p1c3_b02s1.png",
+      "prior_block": 13,
+      "gold": "\\frac{x}{\\sin(\\frac{\\pi}{3}-\\theta)}+\\frac{2x}{\\sin\\theta}=\\frac{3x}{\\sin\\frac{2\\pi}{3}}",
+      "status": "uncertain",
+      "note": "末项分母 2π/3 与 π/3 两可",
+      "sha256": "3fb4548862ddd2f738c707ae9bca5c32f2b2a63063f1c3ea3e83b6fc6dccf20b"
+    },
+    {
+      "id": "t933_p1c3_b01s1",
+      "student": "933",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1480,
+        184,
+        1668,
+        230
+      ],
+      "size": [
+        188,
+        46
+      ],
+      "ink": 889,
+      "shift": [
+        0.39,
+        -0.46
+      ],
+      "image": "outputs/formula_testset/lines/t933_p1c3_b01s1.png",
+      "prior_block": 30,
+      "gold": "(1)\\ \\because BD=\\frac{1}{2}AD",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "67b64d7a6829f86a01ba2e4a71678643550215ed70d26da5bbd21948af6eb325"
+    },
+    {
+      "id": "t933_p1c3_b05s1",
+      "student": "933",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1599,
+        366,
+        1722,
+        409
+      ],
+      "size": [
+        123,
+        43
+      ],
+      "ink": 866,
+      "shift": [
+        0.39,
+        -0.46
+      ],
+      "image": "outputs/formula_testset/lines/t933_p1c3_b05s1.png",
+      "prior_block": 9,
+      "gold": "\\angle ACB=2\\angle DCB",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "4ebbb558bd9dd560ada8b4a388666b0013d531bef91a834d55c31915f10b1ee2"
+    },
+    {
+      "id": "t180_p1c3_b02s1",
+      "student": "180",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1491,
+        259,
+        1619,
+        318
+      ],
+      "size": [
+        128,
+        59
+      ],
+      "ink": 1080,
+      "shift": [
+        0.5,
+        0.39
+      ],
+      "image": "outputs/formula_testset/lines/t180_p1c3_b02s1.png",
+      "prior_block": 13,
+      "gold": "\\therefore|\\overrightarrow{CD}|^2=\\frac{4}{9}c^2",
+      "status": "uncertain",
+      "note": "末项 c/C 大小写两可 ｜ id 由位置校正",
+      "sha256": "be5bd5d5206e1e47612736e031ed120720c2f67f38f74da4e8504b862561d414"
+    },
+    {
+      "id": "t180_p1c3_b03s1",
+      "student": "180",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1491,
+        313,
+        1778,
+        422
+      ],
+      "size": [
+        287,
+        109
+      ],
+      "ink": 3713,
+      "shift": [
+        0.5,
+        0.39
+      ],
+      "image": "outputs/formula_testset/lines/t180_p1c3_b03s1.png",
+      "prior_block": 13,
+      "gold": "\\because\\overrightarrow{CD}=\\frac{2}{3}\\overrightarrow{CA}+\\frac{1}{3}\\overrightarrow{CB}",
+      "status": "verified",
+      "note": "前有“由”字，起笔潦草 ｜ id 由位置校正",
+      "sha256": "5f17bf726db85ad1d58d9fd093d0e8397fca195e3aadd6c79c3f05e0cb8654d5"
+    },
+    {
+      "id": "t180_p1c3_b04s1",
+      "student": "180",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1500,
+        419,
+        1786,
+        488
+      ],
+      "size": [
+        286,
+        69
+      ],
+      "ink": 2046,
+      "shift": [
+        0.5,
+        0.39
+      ],
+      "image": "outputs/formula_testset/lines/t180_p1c3_b04s1.png",
+      "prior_block": 9,
+      "gold": "\\therefore\\overrightarrow{CD}^2=\\frac{4}{9}\\overrightarrow{CA}^2+\\frac{1}{9}\\overrightarrow{CB}^2-\\frac{2}{9}|\\overrightarrow{CA}||\\overrightarrow{CB}|",
+      "status": "uncertain",
+      "note": "末项符号与绝对值竖线粘连 ｜ id 由位置校正",
+      "sha256": "761fa8f58ac419e06b05905e94eef4a2c67b65aa213e989b2bdc86683eea4ec5"
+    },
+    {
+      "id": "t180_p1c3_b05s1",
+      "student": "180",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1497,
+        490,
+        1763,
+        540
+      ],
+      "size": [
+        266,
+        50
+      ],
+      "ink": 1411,
+      "shift": [
+        0.5,
+        0.39
+      ],
+      "image": "outputs/formula_testset/lines/t180_p1c3_b05s1.png",
+      "prior_block": 6,
+      "gold": "\\therefore c^2=4a^2+b^2-2|a||b|",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "382192ff6840ed65f42e3b2ad6a73acb12a4359f69a0b15602c6e90a5ad86015"
+    },
+    {
+      "id": "t180_p1c3_b06s1",
+      "student": "180",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1549,
+        532,
+        1704,
+        581
+      ],
+      "size": [
+        155,
+        49
+      ],
+      "ink": 847,
+      "shift": [
+        0.5,
+        0.39
+      ],
+      "image": "outputs/formula_testset/lines/t180_p1c3_b06s1.png",
+      "prior_block": 1,
+      "gold": "=4a^2+b^2-2ab",
+      "status": "verified",
+      "note": "承接上一行 ｜ id 由位置校正",
+      "sha256": "c98ee4f2a97407f09b0cb5a28051bbfb65dbaac5c1cb89f2deab3d1d88c0fa0b"
+    },
+    {
+      "id": "t180_p1c3_b07s1",
+      "student": "180",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1497,
+        578,
+        1666,
+        651
+      ],
+      "size": [
+        169,
+        73
+      ],
+      "ink": 1290,
+      "shift": [
+        0.5,
+        0.39
+      ],
+      "image": "outputs/formula_testset/lines/t180_p1c3_b07s1.png",
+      "prior_block": 1,
+      "gold": "\\cos C=\\frac{a^2+b^2-c^2}{2ab}",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "c8b9b7381c30c55d7e3b03dc45a8000a37b9bcc0f18191985877639ac5846bee"
+    },
+    {
+      "id": "t595_p1c2_b03s1",
+      "student": "595",
+      "page": 1,
+      "col": 2,
+      "box": [
+        874,
+        646,
+        1233,
+        685
+      ],
+      "size": [
+        359,
+        39
+      ],
+      "ink": 1194,
+      "shift": [
+        -0.06,
+        0.38
+      ],
+      "image": "outputs/formula_testset/lines/t595_p1c2_b03s1.png",
+      "prior_block": 4,
+      "gold": "\\therefore 10\\times(0.01+0.015+0.035)=0.6<0.75",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "c22dccbd78927be32b418172c92bf9b43f3eb90051337fd3ce3030c73a262bcb"
+    },
+    {
+      "id": "t595_p1c2_b04s1",
+      "student": "595",
+      "page": 1,
+      "col": 2,
+      "box": [
+        878,
+        706,
+        1231,
+        755
+      ],
+      "size": [
+        353,
+        49
+      ],
+      "ink": 1985,
+      "shift": [
+        -0.06,
+        0.38
+      ],
+      "image": "outputs/formula_testset/lines/t595_p1c2_b04s1.png",
+      "prior_block": 1,
+      "gold": "\\therefore\\text{第75百分位数：}80+\\frac{0.15}{0.3}\\times10=85",
+      "status": "uncertain",
+      "note": "尾部 85 写成 8.5 的样子 ｜ id 由位置校正",
+      "sha256": "153f94bc6921bf25769b878e1225c7fb2d01414d34938c1fc17220104144f97b"
+    },
+    {
+      "id": "t595_p1c2_b05s1",
+      "student": "595",
+      "page": 1,
+      "col": 2,
+      "box": [
+        851,
+        766,
+        1123,
+        815
+      ],
+      "size": [
+        272,
+        49
+      ],
+      "ink": 1349,
+      "shift": [
+        -0.06,
+        0.38
+      ],
+      "image": "outputs/formula_testset/lines/t595_p1c2_b05s1.png",
+      "prior_block": 9,
+      "gold": "(2)\\text{解：}[60,70):\\ 6\\times\\frac{0.15}{0.45}=2\\text{人}",
+      "status": "verified",
+      "note": "分母疑为 0.15+0.3 ｜ id 由位置校正",
+      "sha256": "0465a0b60dd658bc43c8a0d6e8eab1fc6e46199519c76835996ac1e8f198c55d"
+    },
+    {
+      "id": "t595_p1c2_b06s1",
+      "student": "595",
+      "page": 1,
+      "col": 2,
+      "box": [
+        913,
+        809,
+        1079,
+        849
+      ],
+      "size": [
+        166,
+        40
+      ],
+      "ink": 637,
+      "shift": [
+        -0.06,
+        0.38
+      ],
+      "image": "outputs/formula_testset/lines/t595_p1c2_b06s1.png",
+      "prior_block": 10,
+      "gold": "[80,90):\\ 6-2=4\\text{人}",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "f31c7d38409611f3c83c54bbe5a2265be01208b5c643cc8cc8094fee12c9ddae"
+    },
+    {
+      "id": "t367_p1c3_b05s1",
+      "student": "367",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1717,
+        614,
+        1928,
+        676
+      ],
+      "size": [
+        211,
+        62
+      ],
+      "ink": 1484,
+      "shift": [
+        0.6,
+        -0.38
+      ],
+      "image": "outputs/formula_testset/lines/t367_p1c3_b05s1.png",
+      "prior_block": 2,
+      "gold": "\\therefore\\angle BCD=\\frac{1}{2}\\angle C=\\frac{\\pi}{3}",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "60e52ac00b3cb2c2a8985f93d130ce8aa72944fa3cbb56f7d51f97e048f73edd"
+    },
+    {
+      "id": "t367_p1c3_b07s1",
+      "student": "367",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1528,
+        828,
+        1995,
+        910
+      ],
+      "size": [
+        467,
+        82
+      ],
+      "ink": 3806,
+      "shift": [
+        0.6,
+        -0.38
+      ],
+      "image": "outputs/formula_testset/lines/t367_p1c3_b07s1.png",
+      "prior_block": 8,
+      "gold": "S=\\frac{1}{2}ab\\sin\\frac{2\\pi}{3}=\\frac{1}{2}b\\cdot CD\\sin\\frac{\\pi}{3}+\\frac{1}{2}a\\cdot CD\\sin\\frac{\\pi}{3}",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "2af6f64ac21706f633516b4c1a1770c55afdfacaddf57f294499eb7354a9f967"
+    },
+    {
+      "id": "t367_p1c3_b10s1",
+      "student": "367",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1764,
+        1193,
+        1902,
+        1242
+      ],
+      "size": [
+        138,
+        49
+      ],
+      "ink": 755,
+      "shift": [
+        0.6,
+        -0.38
+      ],
+      "image": "outputs/formula_testset/lines/t367_p1c3_b10s1.png",
+      "prior_block": 5,
+      "gold": "\\therefore CD_{max}=1",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "44f345ad902ac07bcb8e7d46b71071fb042ff9b50c5ec36af0be1ea2ad111238"
+    },
+    {
+      "id": "t629_p1c3_b02s1",
+      "student": "629",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1692,
+        336,
+        1814,
+        375
+      ],
+      "size": [
+        122,
+        39
+      ],
+      "ink": 702,
+      "shift": [
+        -0.6,
+        0.38
+      ],
+      "image": "outputs/formula_testset/lines/t629_p1c3_b02s1.png",
+      "prior_block": 13,
+      "gold": "\\therefore\\angle ACE=30^\\circ",
+      "status": "verified",
+      "note": "",
+      "sha256": "3d48b5736159b5e4f3a6e3a78677da7b1420a3a7836f9e4848ad85ca02c75171"
+    },
+    {
+      "id": "t629_p1c3_b04s1",
+      "student": "629",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1693,
+        403,
+        1833,
+        448
+      ],
+      "size": [
+        140,
+        45
+      ],
+      "ink": 1095,
+      "shift": [
+        -0.6,
+        0.38
+      ],
+      "image": "outputs/formula_testset/lines/t629_p1c3_b04s1.png",
+      "prior_block": 9,
+      "gold": "\\therefore\\triangle ACD\\text{是}Rt\\triangle",
+      "status": "verified",
+      "note": "",
+      "sha256": "83f2af9bef6e58f073d6a5e048268e75d4d96de097cdfae96c41204ee7d00e46"
+    },
+    {
+      "id": "t629_p1c3_b06s1",
+      "student": "629",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1684,
+        478,
+        1929,
+        525
+      ],
+      "size": [
+        245,
+        47
+      ],
+      "ink": 1456,
+      "shift": [
+        -0.6,
+        0.38
+      ],
+      "image": "outputs/formula_testset/lines/t629_p1c3_b06s1.png",
+      "prior_block": 6,
+      "gold": "\\therefore\\angle DCB=120^\\circ-60^\\circ-30^\\circ=30^\\circ",
+      "status": "verified",
+      "note": "",
+      "sha256": "df680f3bcad5dd4cf9c9e45e171aea6709970705d443061a015c31c57eaad137"
+    },
+    {
+      "id": "t629_p1c3_b07s1",
+      "student": "629",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1653,
+        524,
+        1802,
+        569
+      ],
+      "size": [
+        149,
+        45
+      ],
+      "ink": 983,
+      "shift": [
+        -0.6,
+        0.38
+      ],
+      "image": "outputs/formula_testset/lines/t629_p1c3_b07s1.png",
+      "prior_block": 1,
+      "gold": "\\text{综上}\\angle DCB=30^\\circ",
+      "status": "verified",
+      "note": "",
+      "sha256": "a5d0f9fc659235bc0e36003361141326ac7f845e511e51f2250b9d755fa851be"
+    },
+    {
+      "id": "t629_p1c3_b09s1",
+      "student": "629",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1543,
+        673,
+        1721,
+        717
+      ],
+      "size": [
+        178,
+        44
+      ],
+      "ink": 946,
+      "shift": [
+        -0.6,
+        0.38
+      ],
+      "image": "outputs/formula_testset/lines/t629_p1c3_b09s1.png",
+      "prior_block": 6,
+      "gold": "\\therefore a^2+b^2+ab=12",
+      "status": "verified",
+      "note": "",
+      "sha256": "739793e699952252295064a6c56d16d415f1c3b9d6c728dcafe325a188832f49"
+    },
+    {
+      "id": "t744_p1c3_b01s1",
+      "student": "744",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1516,
+        224,
+        1681,
+        291
+      ],
+      "size": [
+        165,
+        67
+      ],
+      "ink": 1195,
+      "shift": [
+        0.91,
+        -0.22
+      ],
+      "image": "outputs/formula_testset/lines/t744_p1c3_b01s1.png",
+      "prior_block": 14,
+      "gold": "\\overrightarrow{CD}=\\frac{1}{6}\\overrightarrow{b}+\\frac{1}{3}\\overrightarrow{a}",
+      "status": "uncertain",
+      "note": "b 上方多出一笔，像 b^2 ｜ id 由位置校正",
+      "sha256": "6381caac3f0e26dc8041f9d5c6a473a625155d9cbda9cbb599fdc0dc20f6e43a"
+    },
+    {
+      "id": "t744_p1c3_b05s1",
+      "student": "744",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1548,
+        574,
+        1701,
+        630
+      ],
+      "size": [
+        153,
+        56
+      ],
+      "ink": 913,
+      "shift": [
+        0.91,
+        -0.22
+      ],
+      "image": "outputs/formula_testset/lines/t744_p1c3_b05s1.png",
+      "prior_block": 1,
+      "gold": "3b^2+6a^2=6c^2",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "64f5fe258fae12d0f60ebe73839cef1ff0201b17c14a42dba20f84fce90e3b03"
+    },
+    {
+      "id": "t744_p1c3_b06s1",
+      "student": "744",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1529,
+        616,
+        1708,
+        685
+      ],
+      "size": [
+        179,
+        69
+      ],
+      "ink": 1485,
+      "shift": [
+        0.91,
+        -0.22
+      ],
+      "image": "outputs/formula_testset/lines/t744_p1c3_b06s1.png",
+      "prior_block": 2,
+      "gold": "\\cos\\angle DCB=\\cos B=\\frac{a^2}{2\\cdot a\\cdot\\frac{c}{3}}",
+      "status": "uncertain",
+      "note": "分母 c/3 与 c 两可 ｜ id 由位置校正",
+      "sha256": "58b90a001fd3386123e44d054618f9569376c41b53a8f6509c0dbd1b944b8f0c"
+    },
+    {
+      "id": "t744_p1c3_b07s1",
+      "student": "744",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1537,
+        683,
+        1684,
+        738
+      ],
+      "size": [
+        147,
+        55
+      ],
+      "ink": 820,
+      "shift": [
+        0.91,
+        -0.22
+      ],
+      "image": "outputs/formula_testset/lines/t744_p1c3_b07s1.png",
+      "prior_block": 6,
+      "gold": "3a^2=a^2+c^2-b^2",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "6284d4f2a06ae4dd7526d95953778816b744925e9fa1a2e791a45f1d434457e7"
+    },
+    {
+      "id": "t384_p1c3_b02s1",
+      "student": "384",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1603,
+        394,
+        1861,
+        439
+      ],
+      "size": [
+        258,
+        45
+      ],
+      "ink": 1116,
+      "shift": [
+        2.09,
+        -1.22
+      ],
+      "image": "outputs/formula_testset/lines/t384_p1c3_b02s1.png",
+      "prior_block": 9,
+      "gold": "\\text{设}\\angle DCB=x^\\circ,\\ \\text{设}BD=a",
+      "status": "verified",
+      "note": "",
+      "sha256": "31894bc9cf11598a8de65f4f02bda321528aaefdfcfbd2ddd2e3d28f5a4d298f"
+    },
+    {
+      "id": "t384_p1c3_b05s1",
+      "student": "384",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1624,
+        622,
+        1914,
+        666
+      ],
+      "size": [
+        290,
+        44
+      ],
+      "ink": 1200,
+      "shift": [
+        2.09,
+        -1.22
+      ],
+      "image": "outputs/formula_testset/lines/t384_p1c3_b05s1.png",
+      "prior_block": 2,
+      "gold": "\\therefore DE=AD,\\ AD=2BD,\\ BD=a",
+      "status": "verified",
+      "note": "",
+      "sha256": "971106b54bcf0e2c810f1507f777a4125a363f852ae265a10e45b5896ea4eda3"
+    },
+    {
+      "id": "t384_p1c3_b06s1",
+      "student": "384",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1670,
+        670,
+        1850,
+        715
+      ],
+      "size": [
+        180,
+        45
+      ],
+      "ink": 731,
+      "shift": [
+        2.09,
+        -1.22
+      ],
+      "image": "outputs/formula_testset/lines/t384_p1c3_b06s1.png",
+      "prior_block": 6,
+      "gold": "\\therefore DE=2BD=2a",
+      "status": "verified",
+      "note": "",
+      "sha256": "2ecaa9990f28d5f80e63bbc7959c372d0a93b1b648d0d0245d2eda71fb910d61"
+    },
+    {
+      "id": "t384_p1c3_b07s1",
+      "student": "384",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1621,
+        740,
+        1880,
+        828
+      ],
+      "size": [
+        259,
+        88
+      ],
+      "ink": 1807,
+      "shift": [
+        2.09,
+        -1.22
+      ],
+      "image": "outputs/formula_testset/lines/t384_p1c3_b07s1.png",
+      "prior_block": 0,
+      "gold": "\\frac{a}{\\sin(60^\\circ-x^\\circ)}=\\frac{2a}{\\sin(120^\\circ-x^\\circ)}",
+      "status": "uncertain",
+      "note": "右式分母有涂画",
+      "sha256": "f99d1ebadb3ab3f9b695dd09a9cadfeb5a5ac671a0e48778fde54c0b34025162"
+    },
+    {
+      "id": "t384_p1c3_b08s1",
+      "student": "384",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1667,
+        832,
+        1889,
+        909
+      ],
+      "size": [
+        222,
+        77
+      ],
+      "ink": 1599,
+      "shift": [
+        2.09,
+        -1.22
+      ],
+      "image": "outputs/formula_testset/lines/t384_p1c3_b08s1.png",
+      "prior_block": 8,
+      "gold": "\\frac{1}{2}=\\frac{\\sin(60^\\circ-x^\\circ)}{\\sin(120^\\circ-x^\\circ)}",
+      "status": "verified",
+      "note": "",
+      "sha256": "0faf07ca2fceaf0090e0cf5c058068206db3572bdffd048576a1a7bce7703776"
+    },
+    {
+      "id": "t498_p1c2_b01s1",
+      "student": "498",
+      "page": 1,
+      "col": 2,
+      "box": [
+        898,
+        576,
+        1288,
+        627
+      ],
+      "size": [
+        390,
+        51
+      ],
+      "ink": 1372,
+      "shift": [
+        0.06,
+        0.52
+      ],
+      "image": "outputs/formula_testset/lines/t498_p1c2_b01s1.png",
+      "prior_block": 4,
+      "gold": "0.01+0.015+0.035=0.06<0.075",
+      "status": "verified",
+      "note": "",
+      "sha256": "9665c6a9de47ef53fce2abd048c7a7eec9777ed68f3904db4cee59ab81c88b72"
+    },
+    {
+      "id": "t498_p1c2_b02s1",
+      "student": "498",
+      "page": 1,
+      "col": 2,
+      "box": [
+        892,
+        615,
+        1311,
+        658
+      ],
+      "size": [
+        419,
+        43
+      ],
+      "ink": 1413,
+      "shift": [
+        0.06,
+        0.52
+      ],
+      "image": "outputs/formula_testset/lines/t498_p1c2_b02s1.png",
+      "prior_block": 4,
+      "gold": "0.01+0.015+0.035+0.03=0.09>0.075",
+      "status": "verified",
+      "note": "",
+      "sha256": "c6f22708e48bb05cfa405b51d1cffd41988f9b2d927085085fb0589b6af7a0d4"
+    },
+    {
+      "id": "t498_p1c2_b03s1",
+      "student": "498",
+      "page": 1,
+      "col": 2,
+      "box": [
+        847,
+        650,
+        1171,
+        720
+      ],
+      "size": [
+        324,
+        70
+      ],
+      "ink": 1723,
+      "shift": [
+        0.06,
+        0.52
+      ],
+      "image": "outputs/formula_testset/lines/t498_p1c2_b03s1.png",
+      "prior_block": 1,
+      "gold": "\\therefore 80+\\frac{0.09-0.075}{0.03}\\times10=85",
+      "status": "verified",
+      "note": "",
+      "sha256": "a36b4df14c088e310fcb7f621cfc9e9822f08d1227be3ec12b35db78e445ac78"
+    },
+    {
+      "id": "t498_p1c2_b05s1",
+      "student": "498",
+      "page": 1,
+      "col": 2,
+      "box": [
+        842,
+        756,
+        1338,
+        837
+      ],
+      "size": [
+        496,
+        81
+      ],
+      "ink": 2702,
+      "shift": [
+        0.06,
+        0.52
+      ],
+      "image": "outputs/formula_testset/lines/t498_p1c2_b05s1.png",
+      "prior_block": 10,
+      "gold": "(2)\\ \\frac{0.015}{0.03+0.015}\\times6=2\\ \\ \\frac{0.03}{0.03+0.015}\\times6=4",
+      "status": "verified",
+      "note": "",
+      "sha256": "9208ccbbef047a96ba99a39affbdc023a37a4f2c2e5f1dcb3685362b608ceff5"
+    },
+    {
+      "id": "t221_p1c3_b02s1",
+      "student": "221",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1480,
+        294,
+        1609,
+        353
+      ],
+      "size": [
+        129,
+        59
+      ],
+      "ink": 608,
+      "shift": [
+        -0.53,
+        -0.83
+      ],
+      "image": "outputs/formula_testset/lines/t221_p1c3_b02s1.png",
+      "prior_block": 13,
+      "gold": "\\because CD=BD",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "830f85910dbb0fe39bec56e79f5ae9243fa422922219232d661fe1fb01744283"
+    },
+    {
+      "id": "t221_p1c3_b02s2",
+      "student": "221",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1775,
+        294,
+        1947,
+        353
+      ],
+      "size": [
+        172,
+        59
+      ],
+      "ink": 949,
+      "shift": [
+        -0.53,
+        -0.83
+      ],
+      "image": "outputs/formula_testset/lines/t221_p1c3_b02s2.png",
+      "prior_block": 13,
+      "gold": "\\therefore CD=AD\\tan 30^\\circ=1",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "cb307e3021518de9ddb3b7d92a539dbdbf8875bf5a4d3d2d1225cd5cdf704970"
+    },
+    {
+      "id": "t221_p1c3_b03s1",
+      "student": "221",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1480,
+        353,
+        1623,
+        406
+      ],
+      "size": [
+        143,
+        53
+      ],
+      "ink": 763,
+      "shift": [
+        -0.53,
+        -0.83
+      ],
+      "image": "outputs/formula_testset/lines/t221_p1c3_b03s1.png",
+      "prior_block": 13,
+      "gold": "\\therefore\\angle DCB=\\angle B",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "77e2737475058335c1cb19c36cc4963cbecdfd299f486434045706feb22cd822"
+    },
+    {
+      "id": "t269_p1c3_b03s1",
+      "student": "269",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1563,
+        333,
+        1744,
+        411
+      ],
+      "size": [
+        181,
+        78
+      ],
+      "ink": 1559,
+      "shift": [
+        0.88,
+        -0.58
+      ],
+      "image": "outputs/formula_testset/lines/t269_p1c3_b03s1.png",
+      "prior_block": 13,
+      "gold": "\\frac{DB}{\\sin\\alpha}=\\frac{2DB}{\\sin(\\frac{2\\pi}{3}-\\alpha)}",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "96951a66b431a6d558aec018d674682d0d1a814439c3694a7a988a6c9414f1f8"
+    },
+    {
+      "id": "t269_p1c3_b06s1",
+      "student": "269",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1602,
+        511,
+        1807,
+        556
+      ],
+      "size": [
+        205,
+        45
+      ],
+      "ink": 1057,
+      "shift": [
+        0.88,
+        -0.58
+      ],
+      "image": "outputs/formula_testset/lines/t269_p1c3_b06s1.png",
+      "prior_block": 1,
+      "gold": "\\angle DCB+\\angle ACD=120^\\circ",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "da52441c03e754fcc423a7f108baaaed26a8f7ac0ac0a7316d8f920ddcb8c9f5"
+    },
+    {
+      "id": "t269_p1c3_b07s1",
+      "student": "269",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1634,
+        552,
+        1756,
+        596
+      ],
+      "size": [
+        122,
+        44
+      ],
+      "ink": 602,
+      "shift": [
+        0.88,
+        -0.58
+      ],
+      "image": "outputs/formula_testset/lines/t269_p1c3_b07s1.png",
+      "prior_block": 1,
+      "gold": "\\angle DCB=60^\\circ",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "61d8ce732d88bcca23381f9023603c3040af4d46bdb92099d16dce504506a0c1"
+    },
+    {
+      "id": "t269_p1c3_b09s1",
+      "student": "269",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1554,
+        677,
+        1780,
+        731
+      ],
+      "size": [
+        226,
+        54
+      ],
+      "ink": 1812,
+      "shift": [
+        0.88,
+        -0.58
+      ],
+      "image": "outputs/formula_testset/lines/t269_p1c3_b09s1.png",
+      "prior_block": 6,
+      "gold": "\\overrightarrow{CD}=\\lambda\\overrightarrow{CA}+(1-\\lambda)\\overrightarrow{CB}",
+      "status": "verified",
+      "note": "id 由位置校正",
+      "sha256": "4cd33128438bb1f4b83a7f29542e8eb9afc79a86f0d5445bf377c37bcd261f69"
+    },
+    {
+      "id": "t896_p1c2_b01s1",
+      "student": "896",
+      "page": 1,
+      "col": 2,
+      "box": [
+        817,
+        468,
+        1123,
+        529
+      ],
+      "size": [
+        306,
+        61
+      ],
+      "ink": 2263,
+      "shift": [
+        0.33,
+        -0.41
+      ],
+      "image": "outputs/formula_testset/lines/t896_p1c2_b01s1.png",
+      "prior_block": 16,
+      "gold": "(1)\\ 1-10\\cdot(0.01+0.035+0.01)",
+      "status": "verified",
+      "note": "式子未写等号右端",
+      "sha256": "cbe2d6964c2e288a98a39560fa398f1f7ddeb8949729e616fa31fdaa9ab1e038"
+    },
+    {
+      "id": "t896_p1c3_b01s1",
+      "student": "896",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1480,
+        175,
+        1690,
+        240
+      ],
+      "size": [
+        210,
+        65
+      ],
+      "ink": 1726,
+      "shift": [
+        1.21,
+        -0.37
+      ],
+      "image": "outputs/formula_testset/lines/t896_p1c3_b01s1.png",
+      "prior_block": 30,
+      "gold": "\\text{设}\\ CD=BD=\\frac{1}{2}AD=x",
+      "status": "verified",
+      "note": "",
+      "sha256": "67bb4c7de353e7e11b8de7caa0b484ef2fcc63f8ea2357c027f8287648355818"
+    },
+    {
+      "id": "t896_p1c3_b04s1",
+      "student": "896",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1479,
+        480,
+        1824,
+        572
+      ],
+      "size": [
+        345,
+        92
+      ],
+      "ink": 2828,
+      "shift": [
+        1.21,
+        -0.37
+      ],
+      "image": "outputs/formula_testset/lines/t896_p1c3_b04s1.png",
+      "prior_block": 1,
+      "gold": "\\cos B=\\frac{9x^2+c^2-b^2}{6ax}=\\frac{x^2+c^2-x^2}{2ax}",
+      "status": "uncertain",
+      "note": "两处分母数字潦草",
+      "sha256": "0107a89536bcafe12327b16a30879e7d32c7f2829ac1adc744ca714d22b82748"
+    },
+    {
+      "id": "t363_p1c3_b01",
+      "student": "363",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        181,
+        2113,
+        236
+      ],
+      "size": [
+        640,
+        55
+      ],
+      "image": "outputs/formula_testset/lines/t363_p1c3_b01.png",
+      "gold": "\\text{(1) 设}AD=2x,\\ BD=CD=x,\\ C=30^\\circ",
+      "status": "verified",
+      "note": "",
+      "sha256": "c12d1b9be3c379267a98dcdd574f3734c845d17d689f90be40d57f233d38ff32"
+    },
+    {
+      "id": "t363_p1c3_b02",
+      "student": "363",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        234,
+        2124,
+        282
+      ],
+      "size": [
+        651,
+        48
+      ],
+      "image": "outputs/formula_testset/lines/t363_p1c3_b02.png",
+      "gold": "\\because\\cos\\angle CDA=-\\cos\\angle CDB",
+      "status": "verified",
+      "note": "",
+      "sha256": "15c4f8d95697b6ce3f1bba582e6166968946c26dacee8ffb57e80a026f2ef94e"
+    },
+    {
+      "id": "t363_p1c3_b03",
+      "student": "363",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        275,
+        2124,
+        354
+      ],
+      "size": [
+        651,
+        79
+      ],
+      "image": "outputs/formula_testset/lines/t363_p1c3_b03.png",
+      "gold": "\\frac{5x^2-b^2}{4c^2}=-\\frac{2x^2-a^2}{2c^2}",
+      "status": "verified",
+      "note": "分母字母 c 写法近 C",
+      "sha256": "f1f8bd55e4e17a22b6cf24e166536073050804efa7a15910051fead92904a7d4"
+    },
+    {
+      "id": "t363_p1c3_b04",
+      "student": "363",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        357,
+        1711,
+        407
+      ],
+      "size": [
+        238,
+        50
+      ],
+      "image": "outputs/formula_testset/lines/t363_p1c3_b04.png",
+      "gold": "2a^2+b^2=9c^2",
+      "status": "uncertain",
+      "note": "末项 9x^2 与 9c^2 字形两可",
+      "sha256": "1265a4cae44bfc767e74c832d61b6983fbdf9f2eb0974916e69d923a08b37f66"
+    },
+    {
+      "id": "t168_p1c3_b02",
+      "student": "168",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        294,
+        2126,
+        346
+      ],
+      "size": [
+        653,
+        52
+      ],
+      "image": "outputs/formula_testset/lines/t168_p1c3_b02.png",
+      "gold": "\\text{设}\\angle DCB=\\angle DBC=\\alpha,\\ \\because\\angle ACB=120^\\circ",
+      "status": "verified",
+      "note": "",
+      "sha256": "3fd00f7578f04025e55085a55f5c0aec68701aaca91846e7ef1d7fd223695f16"
+    },
+    {
+      "id": "t168_p1c3_b03",
+      "student": "168",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        339,
+        2126,
+        388
+      ],
+      "size": [
+        653,
+        49
+      ],
+      "image": "outputs/formula_testset/lines/t168_p1c3_b03.png",
+      "gold": "\\therefore\\angle A=60^\\circ-\\alpha,\\ \\angle ACD=120^\\circ-\\alpha",
+      "status": "verified",
+      "note": "",
+      "sha256": "4442a3d51197a3eb5288ac4c573b449837697171dc00f8ccd31900dc895e6f83"
+    },
+    {
+      "id": "t168_p1c3_b05",
+      "student": "168",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        423,
+        2125,
+        496
+      ],
+      "size": [
+        652,
+        73
+      ],
+      "image": "outputs/formula_testset/lines/t168_p1c3_b05.png",
+      "gold": "\\frac{AD}{\\sin\\angle ACD}=\\frac{CD}{\\sin\\angle A}\\ \\because\\ \\frac{2m}{\\sin(120^\\circ-\\alpha)}=\\frac{m}{\\sin(60^\\circ-\\alpha)}",
+      "status": "verified",
+      "note": "",
+      "sha256": "3889f9a7cf3721d1f958d516bb6c90e4e785d0c913fae847365033d34a360999"
+    },
+    {
+      "id": "t610_p1c3_b03",
+      "student": "610",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1490,
+        433,
+        2112,
+        475
+      ],
+      "size": [
+        622,
+        42
+      ],
+      "image": "outputs/formula_testset/lines/t610_p1c3_b03.png",
+      "gold": "\\therefore-2ab=2a^2+b^2-18m^2",
+      "status": "verified",
+      "note": "",
+      "sha256": "4f5ef23a17d1c3b06cb3dd89cf9d40738c97db075d0fd3a70ff4d67b0edc8345"
+    },
+    {
+      "id": "t381_p1c2_b01",
+      "student": "381",
+      "page": 1,
+      "col": 2,
+      "box": [
+        859,
+        540,
+        1473,
+        604
+      ],
+      "size": [
+        614,
+        64
+      ],
+      "image": "outputs/formula_testset/lines/t381_p1c2_b01.png",
+      "gold": "75\\%=80+\\frac{0.75-0.6}{0.3}\\times10=85",
+      "status": "uncertain",
+      "note": "括号/等号笔迹弱，系数含义待核",
+      "sha256": "73ce7d8c5920b7589d2f16ba3445f0c342b9b6d200f69be835629b5ab5308264"
+    },
+    {
+      "id": "t381_p1c3_b01",
+      "student": "381",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        186,
+        2113,
+        230
+      ],
+      "size": [
+        640,
+        44
+      ],
+      "image": "outputs/formula_testset/lines/t381_p1c3_b01.png",
+      "gold": "(1)\\ \\because CD=BD",
+      "status": "verified",
+      "note": "",
+      "sha256": "bc0a90fcb831b4032e36568a4a1747b596f5a848d3b7c9a4d83a455786a613de"
+    },
+    {
+      "id": "t381_p1c3_b02",
+      "student": "381",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        218,
+        1726,
+        270
+      ],
+      "size": [
+        253,
+        52
+      ],
+      "ink": 941,
+      "shift": [
+        0.5,
+        0.92
+      ],
+      "image": "outputs/formula_testset/lines/t381_p1c3_b02.png",
+      "prior_block": 14,
+      "gold": "\\therefore\\angle PCB=\\angle B",
+      "status": "uncertain",
+      "note": "首字母 P/D 两可",
+      "sha256": "15d6cd6c1b80516aba570698b28e21b1eea18f161c979be8775c1229a4f6f18a"
+    },
+    {
+      "id": "t381_p1c3_b03",
+      "student": "381",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        259,
+        1769,
+        305
+      ],
+      "size": [
+        296,
+        46
+      ],
+      "image": "outputs/formula_testset/lines/t381_p1c3_b03.png",
+      "gold": "\\text{设}\\angle PCB=\\angle CD=\\lambda",
+      "status": "uncertain",
+      "note": "两处角标笔迹粘连，右侧右端疑为 CDB",
+      "sha256": "e5d02e5a2d5f5cac01a92d5ebe5ea0013a2d5420ba68776094b1d9a6069e4a2c"
+    },
+    {
+      "id": "t348_p1c2_b01",
+      "student": "348",
+      "page": 1,
+      "col": 2,
+      "box": [
+        1009,
+        478,
+        1473,
+        514
+      ],
+      "size": [
+        464,
+        36
+      ],
+      "image": "outputs/formula_testset/lines/t348_p1c2_b01.png",
+      "gold": "30n=0.045",
+      "status": "uncertain",
+      "note": "小数位 0.045/0.45 待核",
+      "sha256": "7bf2262a4182e16189ede8382012c71f66cfadf3e6f6a2208f1285c5296264e7"
+    },
+    {
+      "id": "t833_p1c2_b02",
+      "student": "833",
+      "page": 1,
+      "col": 2,
+      "box": [
+        812,
+        643,
+        1252,
+        713
+      ],
+      "size": [
+        440,
+        70
+      ],
+      "ink": 2946,
+      "shift": [
+        0.1,
+        0.03
+      ],
+      "image": "outputs/formula_testset/lines/t833_p1c2_b02.png",
+      "prior_block": 4,
+      "gold": "(2)\\ [60,70):\\ \\frac{0.15}{0.15+0.3}\\times6=2\\ \\text{故为}AB",
+      "status": "uncertain",
+      "note": "尾部“故为AB”字迹潦草",
+      "sha256": "0003c9895ba8d03f28df478e6fc869b35569e8128c2dca085c78a411142a712c"
+    },
+    {
+      "id": "t363_p1c3_b05",
+      "student": "363",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        397,
+        2123,
+        447
+      ],
+      "size": [
+        650,
+        50
+      ],
+      "image": "outputs/formula_testset/lines/t363_p1c3_b05.png",
+      "gold": "\\therefore 2a^2+b^2=c^2",
+      "status": "verified",
+      "note": "末项 c/C 大小写两可",
+      "sha256": "1c439911720a09e36d82653e84da77e167b9d7c5e33c82de9d4b85adf87522b7"
+    },
+    {
+      "id": "t363_p1c3_b06",
+      "student": "363",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        433,
+        2123,
+        505
+      ],
+      "size": [
+        650,
+        72
+      ],
+      "image": "outputs/formula_testset/lines/t363_p1c3_b06.png",
+      "gold": "\\cos C=-\\frac{1}{2}=\\frac{-a^2}{2ab}",
+      "status": "verified",
+      "note": "",
+      "sha256": "38e8c1e58292ec8d268125f729f671d32f6f081631a80c3ce65819526513237b"
+    },
+    {
+      "id": "t168_p1c3_b06",
+      "student": "168",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        490,
+        2125,
+        555
+      ],
+      "size": [
+        652,
+        65
+      ],
+      "ink": 3681,
+      "shift": [
+        -1.1,
+        0.09
+      ],
+      "image": "outputs/formula_testset/lines/t168_p1c3_b06.png",
+      "prior_block": 1,
+      "gold": "\\text{即}\\ \\frac{\\sin(120^\\circ-\\alpha)}{\\sin(60^\\circ-\\alpha)}=\\frac{2m}{m}=2\\ \\ \\therefore\\ \\sin(120^\\circ-\\alpha)=2\\sin(60^\\circ-\\alpha)",
+      "status": "verified",
+      "note": "",
+      "sha256": "bfef62c0195c2f88e8763505eaa0ab08416f12a6a73221eff6952bbe0e59527d"
+    },
+    {
+      "id": "t138_p1c3_b04",
+      "student": "138",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        540,
+        2122,
+        600
+      ],
+      "size": [
+        649,
+        60
+      ],
+      "image": "outputs/formula_testset/lines/t138_p1c3_b04.png",
+      "gold": "\\therefore\\frac{AD}{CD}=\\frac{1}{2},\\ CD=BD",
+      "status": "verified",
+      "note": "",
+      "sha256": "a4cdb6973f01b57a4932d66c8a90794ba3499b1e1b402535ebed9d583e97ccf5"
+    },
+    {
+      "id": "t899_p1c3_b01",
+      "student": "899",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        202,
+        2113,
+        255
+      ],
+      "size": [
+        640,
+        53
+      ],
+      "image": "outputs/formula_testset/lines/t899_p1c3_b01.png",
+      "gold": "(2)\\ \\because BD=CD=\\frac{1}{2}AD",
+      "status": "verified",
+      "note": "",
+      "sha256": "ff7b0a91b8cf9ffba8adf452e460226ffb6190681d84394329f05ccddccd46e9"
+    },
+    {
+      "id": "t833_p2c3_b02",
+      "student": "833",
+      "page": 2,
+      "col": 3,
+      "box": [
+        1473,
+        268,
+        2056,
+        324
+      ],
+      "size": [
+        583,
+        56
+      ],
+      "image": "outputs/formula_testset/lines/t833_p2c3_b02.png",
+      "gold": "\\text{设}l:\\ x=my+1,\\ B(x_1,y_1)\\ C(x_2,y_2)",
+      "status": "verified",
+      "note": "",
+      "sha256": "4cb0e9131ccf31770a5aa3776b3e570ab89854f463382956ad99b2f6ddcebd97"
+    },
+    {
+      "id": "t363_p1c3_b11",
+      "student": "363",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1481,
+        732,
+        1899,
+        809
+      ],
+      "size": [
+        418,
+        77
+      ],
+      "ink": 3703,
+      "shift": [
+        0.86,
+        -0.05
+      ],
+      "image": "outputs/formula_testset/lines/t363_p1c3_b11.png",
+      "prior_block": 10,
+      "gold": "S_{\\triangle ABC}=\\frac{1}{2}ab\\sin C=\\frac{1}{2}\\cdot CD\\cdot(a+b)\\cdot\\sin\\frac{C}{2}",
+      "status": "verified",
+      "note": "",
+      "sha256": "323c9cf60e269b30f2339cf2b77b7c190ce8bae7f120b26c65a33115487af7a7"
+    },
+    {
+      "id": "t168_p1c3_b11",
+      "student": "168",
+      "page": 1,
+      "col": 3,
+      "box": [
+        1473,
+        757,
+        2124,
+        822
+      ],
+      "size": [
+        651,
+        65
+      ],
+      "ink": 3245,
+      "shift": [
+        -1.1,
+        0.09
+      ],
+      "image": "outputs/formula_testset/lines/t168_p1c3_b11.png",
+      "prior_block": 0,
+      "gold": "\\cos 60^\\circ=\\frac{a^2+b^2-c^2}{2ab}=\\frac{a^2+b^2-12}{2ab}=\\frac{1}{2}\\ \\ a^2+b^2-12=ab",
+      "status": "verified",
+      "note": "",
+      "sha256": "c89e5002adba163f8e0e0fc5f953a6cfb4b1dca5a906687646518ba49b9041e4"
+    },
+    {
+      "id": "t168_p2c2_b06",
+      "student": "168",
+      "page": 2,
+      "col": 2,
+      "box": [
+        858,
+        960,
+        1431,
+        1043
+      ],
+      "size": [
+        573,
+        83
+      ],
+      "ink": 6026,
+      "shift": [
+        -0.66,
+        0.29
+      ],
+      "image": "outputs/formula_testset/lines/t168_p2c2_b06.png",
+      "prior_block": 6,
+      "gold": "\\sin\\theta=\\frac{|\\vec{AC}\\cdot\\vec{n}|}{|\\vec{AC}||\\vec{n}|}=\\frac{|-9+3|}{2\\sqrt{3}\\cdot\\sqrt{39}}=\\frac{6}{2\\sqrt{117}}=\\frac{3}{\\sqrt{117}}=\\frac{3}{3\\sqrt{13}}=\\frac{\\sqrt{13}}{13}",
+      "status": "uncertain",
+      "note": "根号内数字 39/3p 待核",
+      "sha256": "7712bc60ff7ccb6c75ed11fd02abff2a30215a8504d4ad1b40feec61c7866cd0"
+    },
+    {
+      "id": "t381_p2c3_b06",
+      "student": "381",
+      "page": 2,
+      "col": 3,
+      "box": [
+        1473,
+        466,
+        2055,
+        531
+      ],
+      "size": [
+        582,
+        65
+      ],
+      "ink": 3224,
+      "shift": [
+        1.27,
+        0.21
+      ],
+      "image": "outputs/formula_testset/lines/t381_p2c3_b06.png",
+      "prior_block": 9,
+      "gold": "S_{\\triangle ABQ}=AB\\cdot h_Q\\times\\frac{1}{2},\\ S_{\\triangle ACQ}=AC\\cdot h_Q\\times\\frac{1}{2}",
+      "status": "verified",
+      "note": "下标 Q 较小",
+      "sha256": "e02af68027ef1995931cb8a0031790970d980ede401a8a02ac16a9097a25536a"
+    }
+  ]
+}

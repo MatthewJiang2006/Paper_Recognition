@@ -1,0 +1,34 @@
+{
+  "_readme": [
+    "各模块的冻结版本对照表。freeze_module.py 冻结时自动更新本文件。",
+    "",
+    "为什么需要它：git tag 指向整棵树，取任意一个模块 tag 都会连带其他模块。",
+    "所以 tag 只能说明「那次提交里这个模块是什么样」，不能说明「这一套版本是配套的」。",
+    "本文件记的就是后一件事——改一个模块只会更新它自己那一行。",
+    "",
+    "改完代码但还没冻结的模块记在 dirty 里，一眼能看出「哪些改动还没被冻结保护」。"
+  ],
+  "updated": "2026-11-19T22:47:13+08:00",
+  "modules": {
+    "crop": {
+      "version": "2.0",
+      "tag": "crop-v2.0",
+      "commit": "032a1cd",
+      "file_count": 11
+    },
+    "choice": {
+      "version": "1.4",
+      "tag": "choice-v1.4",
+      "commit": "778811a",
+      "file_count": 5
+    },
+    "filling": {
+      "version": "1.2",
+      "tag": "filling-v1.2",
+      "commit": "d276c49",
+      "file_count": 5
+    },
+    "vlm": null,
+    "transcription": null
+  }
+}

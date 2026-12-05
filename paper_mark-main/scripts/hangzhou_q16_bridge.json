@@ -1,0 +1,28 @@
+{
+  "paper": "2611 高二杭州（含周边）2026 学年第一学期期中",
+  "subject": "Math",
+  "questions": {
+    "16": {
+      "question": {
+        "max": 15,
+        "prompt": "在△ABC中，∠ACB=120°，D在边AB上，a=BC、b=CA、c=AB。（1）若CD=BD=AD/2，求∠DCB。（2）若CD平分∠ACB，且AB=2√3，求CD的最大值。",
+        "answer": "（1）令θ=∠DCB。由CD=BD得∠ABC=θ，∠BAC=60°−θ。用正弦定理和AD=2CD得sin(60°−θ)=sin(120°−θ)/2，化简得tanθ=√3/3，故θ=30°。（2）角平分线给出CD=ab/(a+b)，余弦定理给出a²+b²+ab=12。由(a−b)²≥0得ab≤4，再由a+b≥2√(ab)得CD≤√(ab)/2≤1。a=b=2满足条件，且CD=1。"
+      },
+      "rubric": {
+        "status": "trial",
+        "source": "scripts/hangzhou_subjective.json 的既有候选步骤分；未按历史分重新校准，不是正式细则。",
+        "criteria": [
+          {"id":"1.1","part":"1","name":"角关系","points":2,"evidence":"用CD=BD等推出∠DCB=∠ABC或有效的等价角关系。","alternatives":"接受等效角关系。","carry":"按本点评分依据。","requires":[]},
+          {"id":"1.2","part":"1","name":"主方程","points":2,"evidence":"将边角或向量关系用于本题，得到可求目标角的实质关系，如sin(60°−θ)=sin(120°−θ)/2。","alternatives":"接受正确的等价几何或代数关系。","carry":"所需前提须有卷面证据。","requires":[]},
+          {"id":"1.3","part":"1","name":"化简与角度论证","points":2,"evidence":"有实际推导把主关系收敛到30°，如推出tanθ=√3/3；直接写角度或无依据猜等腰不给此点。","alternatives":"接受完整等价的证明。","carry":"须有有效推导。","requires":[]},
+          {"id":"1.4","part":"1","name":"角度结论","points":1,"evidence":"明确给出∠DCB=30°或π/6，分清其他角。","alternatives":"接受等值表达。","carry":"明确正确结论可独立得分。","requires":[]},
+          {"id":"2.1","part":"2","name":"角平分线长度关系","points":2,"evidence":"建立正确CD=ab/(a+b)或另一可用的等价几何关系。","alternatives":"接受有效的等价表达。","carry":"按本点评分依据。","requires":[]},
+          {"id":"2.2","part":"2","name":"边长约束","points":2,"evidence":"用AB=2√3、C=120°得到a²+b²+ab=12或有效等价约束。","alternatives":"接受等价边长约束。","carry":"按本点评分依据。","requires":[]},
+          {"id":"2.3","part":"2","name":"上界证明","points":2,"evidence":"利用写出的不等式及边长约束证明CD≤1。只代a=b算出1、只写最大值或方向无效均不满足。","alternatives":"接受有效的等价上界证明。","carry":"须有有效论证。","requires":[]},
+          {"id":"2.4","part":"2","name":"上界可达到","points":1,"evidence":"指出可行的a=b=2或可由已证等式确定的等号条件，并显示此时CD=1；仅称对称时取最大且无依据不满足。","alternatives":"接受有效的等价可达性论证。","carry":"本点可以独立证明。","requires":[]},
+          {"id":"2.5","part":"2","name":"最大值结论","points":1,"evidence":"明确把1写为CD的最大值。","alternatives":"接受等值表达。","carry":"明确正确结论可独立得分。","requires":[]}
+        ]
+      }
+    }
+  }
+}

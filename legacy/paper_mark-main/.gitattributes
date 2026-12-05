@@ -1,0 +1,15 @@
+# 统一换行符：Windows 队友改完 .md 不会产生整片 CRLF 差异
+* text=auto eol=lf
+
+# 明确按二进制处理，避免 Git 试图做文本 diff / 合并
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.pdf  binary
+*.safetensors binary
+*.ttf  binary
+*.woff binary
+*.woff2 binary
+
+# 标注文档用中文名，禁止 Git 把它们当文本做行尾转换
+*.md text eol=lf

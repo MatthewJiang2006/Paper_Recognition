@@ -1,0 +1,14 @@
+{
+  "_readme": "filling 模块的冻结指纹。改动任何文件后本文件会失配，用 tools/verify_freeze.py 校验。重新生成用 --update。",
+  "module": "filling",
+  "version": "1.2",
+  "tag": "filling-v1.1",
+  "file_count": 5,
+  "files": {
+    "README.md": "be3e4ccb05c66e367862e217152838e647638f66225e384b0f7d8b2389dcb1a6",
+    "__init__.py": "90c4f15d2be229ed76ec28be772d710aa1a54ac09588940be3afe23ca854b80b",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_filling.py": "12f18d89ba63e2eaeb303bcd50b453d53f78965aa6cd54cbe6e7fdffd2b5bb94",
+    "tools/verify_freeze.py": "cf8db02bf4dac59e5df28a52dde9bcac8df29e14534a375d58672b32e909e49f"
+  }
+}

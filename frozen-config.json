@@ -1,0 +1,63 @@
+{
+  "frozen_at": "2026-12-06",
+  "layout": "single-root merged package, self-contained runtime",
+  "workflow": {
+    "region": "cn-southwest-2",
+    "id": "b5d1bf59-8ca2-4875-9d8b-ae197d60ae4d",
+    "version": "1796482307864",
+    "scoring_policy": "coordinate_v4",
+    "questions": [
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ]
+  },
+  "retry": {
+    "max_attempts": 5,
+    "retryable": [
+      "doubao",
+      "glm",
+      "validation",
+      "platform",
+      "transport",
+      "response"
+    ],
+    "non_retryable": [
+      "client_config",
+      "input",
+      "image_upload"
+    ]
+  },
+  "paths": {
+    "repo": "paper_mark-main",
+    "legacy": "legacy/paper_mark-main",
+    "mask_data": "data/Mask_Data",
+    "cache": "data/cache",
+    "runtime": "runtime"
+  },
+  "credentials": {
+    "source": ".env",
+    "fields": [
+      "HUAWEICLOUD_SDK_AK",
+      "HUAWEICLOUD_SDK_SK",
+      "ARK_API_KEY",
+      "PAPERMARK_OBS_BUCKET",
+      "PAPERMARK_OBS_ENDPOINT",
+      "PAPERMARK_OBS_PREFIX"
+    ]
+  },
+  "key_files": {
+    "paper_mark-main/scripts/agentarts_grading/agentarts_client.py": "74f1b6881416033082a6e924cd94d1af9fdab29a2a18eac45c100d9e02c0e944",
+    "paper_mark-main/scripts/agentarts_grading/evidence_nodes.py": "9fb768f71a1536bdab3b6744202bbc4299459806fd8d9af2296bd8fc9e89308a",
+    "paper_mark-main/scripts/agentarts_grading/evidence-rules.json": "708d74e5404583eb0c60728ca1f709c5a620d63921dd732b8c3c7ac8f5d3f4e3",
+    "paper_mark-main/scripts/run_q15_q19_agentarts_trial.py": "49c7c076e245de4bf35d09dd4587c94bb85ec73c9da7cedd67bd12310f0c15af",
+    "paper_mark-main/scripts/prepare_grading_batches.py": "adebcdb2fb0a66887d43c90646e8ca77ac483e3684ebe539763fe7abff1d31ab",
+    "legacy/paper_mark-main/configs/question_map.json": "00caa7e6ae1e438e59d1a052f8c8a5ad5734c223b23effa71cf053126102d40a"
+  },
+  "codes": [
+    "Q1-Q14 本地判分",
+    "Q15-Q19 云端工作流"
+  ]
+}

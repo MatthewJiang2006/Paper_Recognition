@@ -1,0 +1,379 @@
+Q15–Q19 共享版本（2026-12-03）
+
+【2026-12-05 冻结本地端配置并打包迁移】
+agentarts_client.VERSION 由 1796475722526 改为 1796482307864（coordinate_v4）；
+批处理层每题最多 5 次重试同步冻结。桌面包
+PaperMark-Local-Frozen-20261205.zip（3.1 MB，446 个文件）含：
+paper_mark-main 源码（去 .cache/.git/outputs）、Paper_recognition 旧版
+OCR/裁图源码、README、FROZEN-CONFIG.md、frozen-config.json、
+checksums.sha256、requirements.txt、env.example、tools/check_env.py。
+不含密钥、Token、签名 URL、学生答卷与试评结果。解压后 sha256sum -c 全过，
+新机自检通过。云端工作流未改动。
+
+【2026-12-05 批处理重试策略：最多 5 次】
+按用户要求，run_q15_q19_agentarts_trial.py 对每道题最多调用 5 次，直到
+返回 status=ok。同一固定版本、同一裁图、同一评分资料；每次都是独立计费调用，
+各自有 request_id，不混用不同版本或不同题的分数。
+只重试模型/平台类可恢复失败（如 doubao 输出非约定 JSON、glm 空输出、
+validation 缺评分点、platform、transport、response）；client_config、input、
+image_upload 重试也不会改变结果，只保留首次错误，避免无意义调用。
+成功时 q*.json 结构不变；仍无成功则标 incomplete，并记录 attempts 与
+failed_attempts（每次的 stage/code/request_id）。
+客户端 agentarts_client.grade_question 本身仍不重试，重试只在批处理层。
+离线验证：2 次失败后成功=3 次；持续 validation 失败=5 次；client_config=1 次。
+
+【2026-12-05 第 400 份卷整卷试批，单一版本 1796482307864】
+19 题全部有分：选择 44，填空 5，Q15 13、Q16 0、Q17 7、Q18 11、Q19 3，
+整卷 83/150，总分 83（试评，未写正式成绩，未切默认版）。
+Q15 三次、Q18 两次才拿到有效输出：两次 doubao 盲读返回非约定 JSON
+（freeze 归一为 INVALID_OR_UNREADABLE_BLIND_EVIDENCE），一次 GLM 漏评分点
+（validation / MISSING_POINT_DECISION）。同一版本、同一裁图，仅重试模型输出，
+未换版本、未放宽校验。
+人工复核发现 Q18 2i.3 把卷面 2√39/13 判为 1 分，参考答案是 2√13/13，
+该点应为 0；采纳则 Q18=10、整卷 82。机器 11 分原样保留。
+记录：.cache/agentarts-paper-400-run-233911/；汇总见
+outputs/PaperMark-400-全卷试批-1796482307864.txt。
+
+【2026-12-05 已保存候选 1796482307864】
+共享工作流已发布并部署。本地生成脚本和客户端复算支持 coordinate_v4。
+Q17 增加错误定点到辅助距离及上界的证据追溯。固定版合成 Q17、Q18 均通过；
+600 号卷 Q17 从已保存证据复算为 6+2。Q18 最新补跑仍需复核空白，整卷
+79 分是合并试评结果。默认固定版保留 1796475722526，未写正式成绩。
+合并记录位于 .cache/agentarts-full-600/rerun-1796481899351/
+verified-corrections-1796482307864/consolidated_trial_summary.json。
+
+【错误定点验算候选 1796481899351】
+沿用 1796481428387 的坐标分和证据约束。Q17 第 (2) 问中，若正分引据
+包含明确错误定点，且该证据没有正确的定点，代码取消引用该错误推导的分点，
+保留独立的有效过程。成功返回 scoring_policy=coordinate_v3。
+
+【坐标验算和同小问证据候选 1796481428387】
+1796480698902 的 N05 未包含新策略。以返回的 scoring_policy 核实候选生效。
+N03C 给每条可评分点传入 allowed_evidence_ids，列表仅包含同小问的有效证据。
+Q17 的 1.3、1.4 从模型评分清单移除，N05 将固定盲读证据里的显式坐标
+代入原条件并按正确坐标数计分。有过程分或正确坐标不足时，免过程分为 0。
+其他评分点仍由模型逐点提交，N05 继续拒绝越界与无效引用。
+成功返回 scoring_policy=coordinate_v2，本机按同一规则复算并核对。
+
+【2026-12-05 600 号卷 Q17/Q18 脱敏定位】
+只扩充 N05 错误码，不放宽验分；默认固定版不变。诊断版 1796478729128：
+Q18 的 2i.2（法向量与线面角）引用了已存在但属于其他小问的证据，
+返回 INVALID_POINT_EVIDENCE_ID__R2I_2__CROSS_PART；不是 2ii 触发。
+同轮 Q17 触发 Q17_COORDINATE_CHECK_FAILED；后续诊断版 1796479090912
+复现 Q17 的原类错误，定位到 1.4（两个正确坐标加分），实际输出是超出
+0–1 的整数。真实整数未回传；不同运行可能先触发不同拦截。
+仅查 Q17/Q18，未出分，未重跑其他题、未改正式成绩。
+
+【2026-12-05 当前生效：按小问固定证据】
+共享工作流已发布并部署 1796475722526，本机已切换到此固定版。
+合成端到端回归：Q17 两轮均为 6+2=8；Q18 两轮均确认 2ii 空白并得 0；
+故意裁去框底的合成 Q18 返回 UNREADABLE_OR_UNCOVERED，无分数。
+控制台 N05 单测拒绝跨小问证据引用。离线定稿证据回归 7 项两轮均通过。
+基线 1796460022058 仍保留。本轮没有重新上传或重算 600 号卷。
+合成运行记录：.cache/agentarts-full-600/evidence-regression-1796475722526.log。
+沿用原始调用入参、IAM、私有 OBS 和固定版本路由。N02 只接收一张匿名图、
+题号，以及提示词中预配置的小问键。N02 通过 blind_payload_json 字符串
+交付含 image_status 和 parts 的 JSON。parts 每问包含 state、
+coverage、location、lines、crossed_out、doubts。后三项为 location/text 列表。
+仅当覆盖完整且可定位时接受 blank，unreadable 或覆盖不全拒绝出分。
+N03 依据题号核对小问键，按各小问中的盲读行序分配稳定 ID，
+例如 2i:1。crossed_out 和 doubts 没有有效证据 ID。N03C 把固定清单及
+evidence-rules.json 中该题的评分点交给 N04，沿用题干、参考解、细则。
+N03C 将可评分点及预生成数组限定为已答小问，N04 逐条核对并保留零分条目。
+N04 输出每个已答小问的完整逐点数组，条目仅含 rule_id、score、
+evidence_ids、reason。证据有实质遗漏或冲突时，输出 {"review":true}。
+N05 检查引用归属、范围内整数、点位完整性、依赖及互斥，计算分问和总分。
+空白问由代码记 0，输出该问任何评分点都视为异常。正分须引用同问的有效证据。
+候选成功响应的公共字段仍为 status、grading_mode、request_id、
+anonymous_id、question_no、part_scores、total_score，另有 blind_evidence
+与 point_scores。blind_evidence 由 N03 经 N05 回填。失败沿用原 error
+信封并由批处理保存为 incomplete。客户端仍能读取固定基线旧格式，
+候选成功结果会在本机用同一评分点表重新校验并加总。
+build_evidence_nodes.py 生成线上提示词与代码，evidence_nodes.py 是确定性逻辑。
+
+【2026-12-05 历史固定基线】
+同一工作流已发布并部署 1796460022058，当时本机固定使用该版本。
+豆包盲读照旧。GLM 使用现有智谱供应商的按量计费视觉服务
+PaperMarkGLMVisionFlashX（glm-4.6v-flashx）。N04 使用单层 JSON 文本，
+明确要求完整的已答及空白证据结构，N05 继续严格核对键、证据、分值和总分。
+同尺寸三小问合成 Q18、Q19 在发布模式顺序通过，分别耗时约 64、46 秒。
+此前 Flash 候选 1796459483787 三次合成调用中一次成功、两次上游 1305；
+FlashX 的上一候选版 Q19 通过、Q18 返回 INVALID_EVIDENCE。
+600 号卷本版合成正例为 13，随后仅补跑 Q15–Q19 各一次，4/5 出分。
+Q15=13，Q17=15，Q18=17，Q19=3；Q16 在 146.2 秒后返回
+incomplete / glm / EMPTY_MODEL_OUTPUT，不计 0。前 14 题保留 43，已出分
+小计 91，并非整卷总分；未修改正式成绩。逐题结果目录为
+.cache/agentarts-full-600/verified-1796460022058/graded_agentarts_q15_q19_trial/。
+下文的版本号和旧配置属于历史诊断记录。
+
+【2026-12-05 GLM 单层 JSON 候选版】
+候选 1796448860841 由 GLM 文本输出单层 JSON，N05 保持严格分问及证据校验；
+简单合成题通过，接近真卷尺寸的三小问合成题约 199 秒后返回 INVALID_JSON。
+候选 1796449271914 缩短提示并区分空输出和未闭合对象；同一合成题约 203 秒
+后确认 EMPTY_MODEL_OUTPUT。候选 1796449578084 提高输出预算为 32768，
+合成探测被外部中止，未取得终态。已在智谱供应商下创建 PaperMarkGLMVision
+（glm-4.6v-flash）作为候选，发布状态、工作流绑定及验收尚待控制台确认。
+本机仍固定 1796397493447。新增 X-Request-Id 在签名后发送，经无图探测
+确认网关接受；发布模式保留平台明确返回的数字错误码，失败批次记录耗时。
+这轮仅用合成图，未重新上传 600 号卷裁图。
+
+【2026-12-05 补充 API 额度后复验】
+用户告知 API 额度恢复；固定版 1796397493447 三次合成正例均为 13 分。
+随后仅补跑 600 号卷 Q15–Q19，每题一次，仍五题均为 incomplete / glm /
+UPSTREAM_CALL_FAILED。未取到上游原因，不把额度耗尽认定为真卷失败根因。
+新逐题记录及 request_id 位于 .cache/agentarts-full-600/
+quota-restored-1796397493447/graded_agentarts_q15_q19_trial/。前 14 题仍为
+43 分，整卷未出分，未写正式成绩。下一步凭现有请求查上游，不重复上传。
+
+【2026-12-04 证据模板候选版】
+同一工作流发布并同步部署 v20261204231753（1796397493447），沿用 IAM；
+N04 系统提示补充包含已答、空白两种状态的完整外层/内层 JSON 证据示例，
+明确所有小问键和证据字段均不得省略。N05 严格校验及 GLM 异常线路不变。
+固定版三次独立合成正例均通过全链路校验并返回 6+7=13，客户端随后固定
+到 1796397493447。600 号卷离线预检通过后仅补跑一次 Q15–Q19；五题均为
+incomplete / glm / UPSTREAM_CALL_FAILED，无分数。逐题 JSON 保留在
+.cache/agentarts-full-600/verified-1796397493447/graded_agentarts_q15_q19_trial/。
+合成通过、真卷未通过；前 14 题保留 43 分，整卷总分未定，未写正式成绩。
+下一步用本轮逐题 request_id 核对 GLM 上游日志，不重复外传真卷做同类探测。
+
+【2026-12-04 GLM JSON 输出与候选版验证】
+候选发布版 1796395360631 恢复了 N04 → F glm → N06 异常路径，保留
+N05 严格校验；两次合成题端到端验收均返回 glm / INVALID_JSON、无分数。
+旧配置的另一次 N04 单节点复测报 102056，平台说明模型响应不是有效 JSON；
+这与 N05 返回 INVALID_JSON 是不同位置的失败。发布 SSE 未见可直接核对的
+结构化 raw_output，不能仅凭终态错误断定字段值是什么。
+华为云《大模型》文档说明 raw_output 是保留的内置原始输出名，自定义字段
+不应同名。已在同一工作流提交版本 v20261204230234：N04 的 JSON 自定义字段
+改为 grading_payload_json（String）；提示词只要求该字段承载评分或不可读错误
+的 JSON 字符串，保留原评分口径；N05 response_body 引用随之更新，校验代码不变。
+版本历史显示 v20261204230234 已发布，固定 ID 1796396573683。该配置的合成
+N04 单节点实测 finish_reason=stop，成功提取 grading_payload_json 字符串，
+可见两问 6 和 7。四项本地验收通过（13 分、不可读、布尔分值和空输出拒绝）。
+固定版本的无图探测返回 input / EXPECTED_SINGLE_IMAGE 且无分数字段，证明
+该 ID 在 IAM 运行时可调用；这不是 GLM 异常分支验收。两次固定版合成正例分别
+返回 glm / INVALID_JSON 和 validation / INVALID_EVIDENCE，均无分。后一次已过
+JSON 解析、分问键和分值检查，说明新字段至少能进入 N05；发布 SSE 只显示结束节点，
+尚看不到具体证据结构。下一步为 N04 增加成功结果的完整字段模板、核对真实
+N05 入参结构，再做发布版验收；不放松校验。客户端仍钉住 1796319775739，
+600 号卷未重跑，前 14 题保留 43 分，不写正式成绩。
+
+【2026-12-04 N04 节点诊断】
+发布版 1796319775739 用两问合成答题图两次复现 glm / UPSTREAM_CALL_FAILED，
+排除必须依赖 600 号卷具体内容才能复现。发布模式仅返回业务错误；带调试请求头
+的专用 IAM 请求返回 401。编辑器整流试运行上传的图片未通过私有图 URL 校验，
+未放松校验。改用编辑器单节点测试，在 PaperMarkGLMQ17Trial 配置下，N04
+约 3 毫秒即报告 KeyError('thinking')。此配置无深度思考开关。
+草稿切回同供应商 PaperMarkGLMGrading，在模型齿轮中显式关闭深度思考，
+保留最大回复长度 8192。合成图单节点测试不再报 thinking 缺失，但运行 15.49 秒
+后返回 AgentArts 错误 102056：JSON schema 要求必填 raw_output，而模型按提示词
+输出的 JSON 不包含该字段。N05 实际需要的是模型原始 JSON 字符串。
+草稿将 N04 切为文本输出，保留 String 类型 raw_output 及 N05 严格校验；但控制台
+在文本模式将异常方式固定为中断，原 F glm 分支失去上游，N06 的 group1_8
+因此报引用不存在。草稿尚未发布。下一步需恢复可用异常路径，或保持 JSON 模式
+并让 schema 和提示词一致，再用合成图通过严格校验后才发布。
+
+【2026-12-04 验收：共享版本 1796319775739 未跑通】
+600 号卷 Q15–Q19 补跑共生成五份结果，全部为 incomplete / glm /
+UPSTREAM_CALL_FAILED，未取得分数。复测目录为 .cache/agentarts-full-600/
+verified-1796319775739/graded_agentarts_q15_q19_trial/，各题结果含 request_id。
+前 14 题已确认 43 分，整卷总分为空，不能将失败题记 0。
+切换模型服务后仍失败；不带“思考”标签不能证明实际关闭推理，旧版
+最终 text 为空也不能单独证明 token 耗尽。当前根因仍待核实：优先查看
+实际部署版本的 N04 调用详情，核对上游错误、结束原因和 token 用量；
+若没有历史节点详情，先用不含试卷数据的合成答题图单题验证，确认 N04
+返回通过评分校验的 JSON 后再补跑真实五题。不回退模型直连。
+
+【2026-12-03 晚：旧版 GLM 诊断】
+本机用 q15 真实匿名裁图对版本 1796308240106 做了节点级 SSE 诊断（合成
+几何图只能触发豆包 INVALID_JSON，到不了 GLM，不能用于验证 GLM）。实测：
+N04 GLM 节点确实执行并返回了大量 reasoning_content（读图与逐项核算均
+正确），但最终 text 为空，落入 F glm 异常分支，返回
+status=error / error_stage=glm / error_code=UPSTREAM_CALL_FAILED。
+长推理耗尽输出预算是当时的假设，未取得实际结束原因或 token 用量。
+该次合成几何图未到达 GLM 节点，不能作为端到端通过的证据。
+本机已把待导入草稿 workflow-q15-q19.draft.json 的 N04 max_tokens 从
+8192 提到 32768、exception timeout 从 300 提到 600，并把工作流名称/
+描述改为通用。该草稿修改尚未发布到云端，版本 1796308240106 未变。
+必须在华为云控制台用该草稿新建版本并发布部署后，把客户端 VERSION
+改为新版本ID、重新用真实裁图验证，Q15–Q19 才可能出分。
+
+【2026-12-04 控制台实查：思考模式差异】
+PaperMark智谱（供应商 60947f1a…）下有两个 glm-5.3-flash 图像理解模型服务：
+- PaperMarkGLMGrading，ID 8900010e-61ee-4999-91cd-5d3071d26505，标签
+  "思考"，即深度思考模式；云端版本 1796308240106 实际使用此配置。
+- PaperMarkGLMQ17Trial，ID d07d1f95-2303-44cc-aeb1-6a1f5be35768，无
+  "思考"标签；本地草稿 node_pm_glm 的 model.model_id / model_deployment_id
+  正是 d07d1f95…（auth_id d8026fc3…），且 max_tokens 已修为 32768。
+因此问题不只是 token 预算，还包含云端部署使用了带思考标签的模型服务。
+节点面板的"模型选择"字段在控制台为只读，无法切换；"导入 AgentNet DSL"
+对当前草稿返回"仅支持.json格式"，故草稿修复尚未进入云端。
+下一步需在有工作流编辑权限的控制台，把 N04 模型切到 PaperMarkGLMQ17Trial
+（非思考）并确认输出预算，再发布新版本；或让平台接受修好的草稿导入。
+【2026-12-04 云端已切换模型并发布，复测未通过】
+控制台已把 N04 模型从带"思考"标签的 PaperMarkGLMGrading 切换为
+PaperMarkGLMQ17Trial（非思考，ID d07d1f95-2303-44cc-aeb1-6a1f5be35768），
+入站认证保持 IAM。已新建版本、发布并部署，渠道管理 → 查看 API 显示
+版本ID 1796319775739，发布时间 2026-12-04 01:42:43。客户端 VERSION 已
+同步为该版本ID。草稿文件的 max_tokens 32768 修改未导入（导入 AgentNet
+DSL 被平台拒绝），新版本沿用云端节点原有 token 配置，但已移除思考模式。
+下方关于 1796308240106 的记录均为历史诊断。
+
+控制台已在同一工作流和 API 运行时发布并部署版本 1796308240106。
+新版本兼容豆包纯文本盲读，GLM 仍须查看原图并输出通过代码校验的分数。
+GLM 使用同供应商、同模型 glm-5.3-flash 的 PaperMarkGLMGrading 配置，
+评分节点显式开启深度思考（云端部署配置，未体现在本地草稿节点字段中）。
+Q17 和 Q15–Q19 试评入口均使用共享版本。
+运行时网关校验的是不含查询参数的路径 V11 签名。请求仍使用 HTTPS
+发送固定 ?version=1796308240106，由工作流服务选择版本。已用缺少
+评分输入的请求验证：查询参数参与签名时返回 401；按路径签名时，
+固定版本进入工作流输入校验，虚构版本在工作流启动前返回错误。
+此探测未上传图片，也未触发模型。下方旧版签名记录仅供历史参考。
+下面的详细记录描述原 Q17 版本。
+
+新入口 scripts/run_q15_q19_agentarts_trial.py 使用指定版本。只有明确授权
+后才可传入 --allow-agentarts-upload。入口从一份批次目录读取：
+- questions.json：anonymous_id 为匿名编号；questions 对象含字符串键
+  "15" 到 "19"，每项包含 question_text、reference_solution、rubric。
+- crops/q15.png 到 crops/q19.png，每题一张独立匿名图，也可用 .jpg 或 .jpeg。
+从项目根目录用 /home/lc/.config/papermark/grading-python 启动。
+共享客户端模块位于 scripts/agentarts_grading/。
+云端工作流显示名称为「PaperMark 数学阅卷」。
+通用 IAM 用户为 papermark-grading。私有 OBS 桶为 <私有桶名>（见 .env 的 PAPERMARK_OBS_BUCKET），
+位于华东-青岛，HTTPS Endpoint 为 https://obs.cn-east-5.myhuaweicloud.com。
+桶开启四项阻止公共访问设置，多版本控制关闭，无生命周期过期规则。
+新身份只可查询该桶的公开状态及阻止公开访问设置，读写和删除仅限
+papermark-grading/ 前缀。通用启动器从桌面密钥环注入该身份的凭据。
+
+整卷离线准备由 scripts/prepare_agentarts_paper.py 完成。输入已打码的两页
+扫描、匹配的卷版裁切配置、五道主观题的评分资料和选择题答案键。生成分类
+批次后，用 scripts/run_q15_q19_agentarts_trial.py --prepare-only <整卷目录>
+离线核对 11 道选择题记录、3 张填空裁图及五道主观题图与评分资料。
+经明确授权后，上传入口接收该目录下的 cloud/，只发送五道主观题。
+填空题裁图供本地复核，且整卷准备入口不计算正式成绩。
+
+每题结果写入独立的 graded_agentarts_q15_q19_trial/qNN.json。
+失败记录 status=incomplete，不含分数。入口不写正式成绩或调用直连模型。
+
+工作流白名单分值：
+15：1=6、2=7；16：1=7、2=8；17：1=7、2=8；
+18：1=6、2i=5、2ii=6；19：1=3、2=8、3=6。
+口径采用当前杭州卷的项目试评细则。Q15 采用已有 6+7 试评方案。
+豆包仅收同一张单题原图，GLM 接收该图、转写及当题评分资料。
+工作流代码校验分问键和整数上限并求和，客户端再次校验。
+通用 OBS 桶没有生命周期过期规则，临时对象由客户端尝试删除。
+上传前先查 GetBucketPublicStatus；仅当 OBS 返回 405 MethodNotAllowed 时，
+改查 GetBucketPublicAccessBlock。该只读查询必须成功，且桶级阻止公共访问
+四个开关均为 true，才能上传；查询失败或任一开关未开均拒绝上传。
+可只给专用身份补当前桶的 GetBucketPublicAccessBlock 读取权限，无需授予修改权限。
+发布候选版时先用合成图验证；真实答卷的试评结果单独写入批次目录。
+
+PaperMark 数学第17题：实际 API 契约与客户端交接
+记录时间：2026-12-02，Asia/Shanghai。未调用本 API。
+
+1. 实际发布信息
+
+本任务控制台“渠道管理 → 查看 API”已打开并复制，原始文件为console-api-curl.txt、console-api-python.example.txt、console-api-technical.txt。
+区域：西南-贵阳一 cn-southwest-2。
+工作流ID：b5d1bf59-8ca2-4875-9d8b-ae197d60ae4d。
+版本名：v20261202200056；版本ID：1796212871940。
+API渠道显示已发布，发布时间2026-12-02 20:01:12。
+Runtime名称：agent-arts-5e9e08c5475545d494aeed82d4ece252。
+Runtime ID：6350bb97-e6f7-412f-965a-7841460d0e7e。
+
+完整地址（必须固定该版本）：
+https://defaultgw-geytgzbrgj.cn-southwest-2.huaweicloud-agentarts.com/runtimes/agent-arts-5e9e08c5475545d494aeed82d4ece252/invocations?version=1796212871940
+HTTP方法：POST。
+
+控制台技术页说明version查询参数：不填会用编辑版本；指定版本ID会用该版本；latest表示最新版本。PaperMark客户端固定具体ID，不用latest。
+控制台技术页的通用HOST与Curl显示的网关域名不同。实际保存的agent_run_info.runtime_endpoint与Curl一致；客户端采用上面的网关地址，不混用两个域名。
+
+2. 鉴权头（值全部脱敏）
+
+入站鉴权实际为IAM，未启用匿名访问。不能把火山/智谱模型Key拿来调用本API，也不能给IAM接口填Bearer模型Key。
+
+Content-Type: application/json
+Accept: text/event-stream
+Authorization: V11-HMAC-SHA256 Access=<REDACTED_AK>, SignedHeaders=<SDK_GENERATED>, Signature=<REDACTED_SIGNATURE>
+X-Sdk-Date: <SDK_GENERATED_UTC_TIMESTAMP>
+X-Sdk-Content-Sha256: UNSIGNED-PAYLOAD
+x-hw-agentarts-session-id: <32_LOWERCASE_HEX_CHARACTERS>
+X-Invoke-Mode: published
+X-Security-Token: <REDACTED_STS_TOKEN> （仅临时AK/SK需要；永久凭据不发此头）
+
+Authorization、X-Sdk-Date 和参与签名的请求头由官方 apig_sdk 生成，V11 签名区域为 cn-southwest-2。此网关只验证不含查询参数的路径签名；实际 HTTPS 请求必须带固定发布版本的 version 查询参数。Body 使用 UNSIGNED-PAYLOAD。共享版本已用空请求分别验证：只签路径返回 HTTP 200 / SSE，把 version 也纳入签名返回 HTTP 401。
+每次请求生成新的会话ID；实际控制台说明要求1–32字符，仅小写字母、数字、中划线，客户端用uuid.hex（32字符）。不要将request_id直接当会话ID，不带历史对话。
+依据：https://support.huaweicloud.com/api-agentarts/agentarts_07_0052.html ，以及本任务控制台技术文档。
+
+3. 完整请求体（字段和值格式示意，不是测试卷或一次试评数据）
+
+{
+  "inputs": {
+    "request_id": "<PAPERMARK_REQUEST_ID>",
+    "anonymous_id": "<PAPERMARK_ANONYMOUS_ID>",
+    "question_no": 17,
+    "image": ["<PRIVATE_OBS_SIGNED_HTTPS_GET_URL>"],
+    "question_text": "<QUESTION_TEXT>",
+    "reference_solution": "<REFERENCE_SOLUTION>",
+    "rubric": "<RUBRIC>"
+  }
+}
+
+所有7项为本任务开始节点必填。question_no为JSON整数，不能是true、17.0或"17"。question_text/reference_solution/rubric均为字符串，q17-config.json给出完整参考值。
+平台自带query已设为可选，所有节点均不引用它，可省略。查看API里的原始示例仍是通用query例子，不会自动展开自定义开始参数；其Python示例有inputs包装，而原始Curl示例展示顶层query。这里采用Python示例和官方图像工作流文档一致的inputs包装，不照抄不完整的通用Curl体。
+inputs的键对应开始节点定义，图片为URL字符串数组的依据：https://support.huaweicloud.com/bestpractice-agentarts/agentarts_06_0134.html 。实际开始节点与两个模型的视觉引用已经在当前空间核对；未通过模型调用验证。
+
+4. 图片传输顺序与安全边界
+
+这里不使用平台文件ID或猜测的平台上传接口。实际对外API使用inputs.image中的单元素URL数组；原生模型的“视觉理解输入”引用开始.image，平台处理File/Image到供应商图像参数的转换。
+
+客户端grade_question执行的顺序：
+1) 一次读取image_path的原始字节；限制≤5MiB，Pillow核对实际PNG/JPEG、单帧、verify并解码。扩展名/MIME自报不构成判断依据。不裁剪、不重绘、不改写原图。
+2) 使用官方OBS SDK，将这些同一字节putContent到专用私有桶，对象ACL为private，随机路径papermark-q17-trial/<随机值>.png或.jpg；对象名无学生ID、请求ID、原始文件名。上传前getBucketPublicStatus必须返回非公开，否则报错。
+3) 使用OBS签名GET URL，有效期900秒；桶和对象均不公开。链接可由持签名者临时访问，属于临时授权凭据，不是公开图床地址，不打印或持久化。URL后缀按实际内容格式生成。
+4) POST工作流inputs.image=[signedUrl]；N01检查数量、HTTPS/OBS域名、PNG/JPEG后缀和AccessKeyId/Expires/Signature字段。两个模型引用同一开始.image，顺序执行。
+5) 客户端等待完整SSE终态、解析最终试评分；finally尝试删除临时对象。上传完成不确定、连接失败或模型失败也尝试清理；清理失败返回无分数OBS_DELETE_FAILED。专用桶应关闭版本控制，另设临时前缀1天过期规则兜底；不能把删除标记当成所有历史版本已清除。
+
+沙箱代码不能联网读取图片内容，故PNG/JPEG真实内容校验由受信PaperMark上传边界负责；任何绕开此客户端的调用方也必须做相同核对。服务端N01验证的是签名URL声明，不声称检查了文件字节。
+OBS桶、Endpoint及凭据尚需在PaperMark后端配置；没有代用户选择未知数据桶、上传答题卡或创建公开存储。
+OBS方法依据：https://support.huaweicloud.com/sdk-python-devg-obs/obs_22_0902.html ，https://support.huaweicloud.com/sdk-python-devg-obs/obs_22_1301.html 。客户端使用esdk-obs-python 3.26.6，已静态查看官方SDK包内方法签名和签名URL字段。
+
+5. 响应解包与无法到达结束节点的故障
+
+两个模型节点及结束节点均设非流式输出，但运行时HTTP外层依然是SSE。不能把模型节点非流式配置理解为HTTP直接返回一个业务JSON对象。
+官方事件契约：https://support.huaweicloud.com/api-agentarts/agentarts_07_0056.html 。控制台技术页也明确响应为事件数据单元；未调用API抓取运行响应。
+
+客户端只等待：
+- workflow_finished事件的data.status.code为整数1且desc="succeeded"；error_code/error_message为空。
+- 最终data.outputs.responseContent为结束节点输出的JSON字符串，严格JSON解析一次得到业务对象。
+- 后续收到end事件，才认定响应完整。
+
+不从message、workflow_node_message、node_finished或中间LLM内容里抓分。若遇到error、exception、等待/阻塞、失败终态、缺少终态/end、截断SSE、错误Content-Type、无效JSON或未知外层，返回客户端无分数error。不会为适配未知返回格式而猜其他字段路径。
+非2xx、连接/TLS/超时也返回本地request_id对应的transport/platform错误。平台故障可能根本不执行结束节点，这些错误对象由客户端统一构造，并非宣称平台总能回本任务业务结构。
+
+业务成功必须恰有：status=ok、grading_mode=trial、request_id、anonymous_id、question_no、part_scores、total_score、evidence、uncertainties。ID和题号须与函数入参一致；分数键"1"、"2"，排除bool的整数0–7/0–8，总分等于二者之和。客户端用与云端相同的校验口径再核对证据结构。
+业务失败恰有：status=error、request_id、error_stage、error_code；不得携带任何分数字段。客户端不自动重试工作流调用，不写正式成绩，不输出密钥、签名URL、原图或包含它们的异常文本。
+
+6. PaperMark侧仅需完成的环境配置
+
+Python 3.11；安装：python3.11 -m pip install -r requirements-client.txt。
+将agentarts_client.py与相邻apig_sdk/一并部署。apig_sdk来自官方SDK 2.0.7，详见THIRD-PARTY.txt；没有运行厂商示例或自带测试。
+
+必需环境变量（只给名称，不含值）：
+HUAWEICLOUD_SDK_AK
+HUAWEICLOUD_SDK_SK
+PAPERMARK_OBS_BUCKET
+PAPERMARK_OBS_ENDPOINT  （OBS控制台桶概览的实际HTTPS Endpoint，非对象URL；例如格式https://obs.<桶所在region>.myhuaweicloud.com）
+
+可选环境变量：
+HUAWEICLOUD_SDK_SECURITY_TOKEN （临时IAM凭据）
+PAPERMARK_OBS_AK / PAPERMARK_OBS_SK / PAPERMARK_OBS_SECURITY_TOKEN （需要独立OBS凭据时配置一组，不沿用错误的STS token）
+
+取得凭据位置：华为云“我的凭证 → 访问密钥”，或企业STS供应器；需要该runtime调用权限。私有桶在OBS控制台创建/选择专用桶，复制桶名与Endpoint；赋予上传、读取签名授权、删除、getBucketPublicStatus所需查询权限，并保持公共访问关闭。客户端不会主动创建桶、修改桶策略或授予权限。
+不需要把供应商Key放到PaperMark。两家模型Key已经在平台供应商凭据中保存。
+客户端关闭自动重试和HTTP重定向，TLS验证开启；requests不继承环境代理配置。若企业网络必须经过代理，应由部署方明确配置并评估签名头/URL保密；本次未改动企业网络。
+
+接口：
+grade_question(image_path, *, request_id, anonymous_id, question_no,
+               question_text, reference_solution, rubric) -> dict
+
+本机没有PaperMark源码，未把该文件接入其项目或配置后端环境，也未执行此函数。以上是配置与代码交付，不是接口可用性或评分质量验收结论。

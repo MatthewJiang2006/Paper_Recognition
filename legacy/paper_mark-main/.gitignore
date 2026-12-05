@@ -1,0 +1,126 @@
+# ---------------------------------------------------------------------------
+# 这个仓库要做什么：
+#   * 代码、脚本、测试、文档 —— 入库，队友 clone 下来就能看/能跑
+#   * 两份 Markdown 校对文档 + 它们引用的裁图 —— **必须入库**，队友靠这个做标注
+#   * 模型权重、虚拟环境、真实学生原始扫描件 —— **绝不入库**
+# 估算：入库部分约 60 MB（500 张裁图 + 30 张整页渲染 + 少量 JSON）
+# ---------------------------------------------------------------------------
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------- 模型权重 ----------
+# 26 GB，不可能进 Git；下载命令见 README §7（scripts/download_model.py）
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# ---------- 原始数据 ----------
+# 真实学生的答题卡扫描件（含姓名、班级等个人信息）：只留在本机，不上 GitHub。
+# 标注要用的裁图在 outputs/dataset/images/，整页对照在 outputs/pdf_pages/，都不在这里。
+data/
+
+# ---------- 运行产物（可重生成）----------
+# 整卷图、单页图、块拼图：template/tools/make_paper_sheet.py 重出
+outputs/template_sheets/
+# 每块独立文件：scripts/export_blocks.py 重出，且原图含手写
+outputs/blocks/
+# 最小链路的转录结果：scripts/transcribe_local.py 重出
+outputs/local/
+# 跨页拼接核对图、边界刻度图（含学生真实笔迹，只能留本机）
+outputs/stitch_check/
+# 单科/五科选择题切块核对图（含学生涂卡笔迹）
+outputs/choice_sheets/
+# 选择题格子版面核对图（在真实卷上画格子，含学生笔迹）
+outputs/choice_layout/
+# 格子探测中间图（含学生笔迹）
+outputs/cell_probe/
+# 审核用图：边界样本、误报核对、随机抽查、漏判复核（全部含学生真实笔迹）
+outputs/review_miss/
+outputs/spot_check/
+outputs/critical/
+outputs/audit_miss_check/
+outputs/audit_edge/
+outputs/autid_miss/
+# 填空版面探测图（含学生笔迹）
+outputs/filling_probe/
+# 填空识别效果对照图（原块 + VLM 读数，含学生笔迹）
+outputs/fill_vlm_demo/
+# 填空存疑空的判读图（原尺寸放大，含学生笔迹）
+outputs/fill_problem/
+# 填空识别问题定位图（diagnose_fill.py 产出，含学生笔迹与读数）
+outputs/fill_diag/
+# 填空涂改/擦写对照图（含学生笔迹）
+outputs/fill_clean/
+# 历史产出目录（对应模块已删，磁盘上可能还在）
+outputs/crop_sheets/
+outputs/crop_pdf/
+outputs/classification/
+outputs/markdown/
+outputs/json/
+outputs/logs/
+outputs/compare/
+outputs/compare_test/
+outputs/dataset/assets/
+outputs/blocks_preview/
+outputs/omr/
+outputs/vlm_local/
+*.log
+
+# ---------- VLM 服务运行时文件 ----------
+# scripts/vlm.sh start 每次启动都会重写这两个文件（生成启动脚本、写进程号），
+# 内容随运行环境变化，入库只会制造无意义的 diff。server.log 已被上面的 *.log 覆盖。
+# vlm32.sh 同理，只是文件名多了个 32。
+scripts/.run.sh
+scripts/server.pid
+scripts/.run32.sh
+scripts/server32.pid
+
+# ---------- 本地缓存 / 回收站 ----------
+.cache/
+.workbuddy/
+.Trash-*/
+.local/
+
+# ---------- 本地配置 / 密钥 ----------
+.env
+.env.*
+!.env.example
+
+# ---------- 编辑器 / 系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---------------------------------------------------------------------------
+# 以下目录是**有意入库**的，别在上面加规则把它们排除掉：
+#   outputs/gold_docs/*.md          两份标注文档
+#   outputs/dataset/images/*.jpg    标注文档引用的 500 张裁图
+#   outputs/dataset/*.json          manifest / gold / 草稿
+#   outputs/pdf_pages/**/*.jpg      文档里「看整页原图」的链接目标
+# 想临时排除某个人的标注文件时，直接在下面加一行：
+# outputs/gold_docs/校对_A_第1人.md
+# ---------------------------------------------------------------------------

@@ -1,0 +1,102 @@
+{
+  "questions": {
+    "27634d4e462b2eb26cdc6b0c660ee9cf8da6715fa31dacaad88294e03e0b9e80": {
+      "question_label": "Q16",
+      "version": "hangzhou-q16-review-v1",
+      "prompt": "△ABC 中，∠ACB=120°，D 在 AB 上，a=BC、b=CA、c=AB。（1）CD=BD=AD/2，求∠DCB。（2）CD 平分∠ACB，AB=2√3，求 CD 的最大值。",
+      "checks": {
+        "angle_reasoning": {
+          "point": "1.3",
+          "condition": "卷面有边角关系或等价论证，把目标角确实推出为 30°，可接受等价弧度；直接写答案不够。"
+        },
+        "global_upper_bound": {
+          "point": "2.3",
+          "condition": "利用边长约束和方向正确的不等式证明对所有允许三角形 CD≤1；只代入等边长的情形不够。"
+        },
+        "attainment": {
+          "point": "2.4",
+          "condition": "明确证明或给出可行的等号情形，并说明在该情形角平分线 CD 取到上界。"
+        },
+        "maximum": {
+          "point": "2.5",
+          "condition": "明确将数值写为 CD 的最大值，提取其数值。",
+          "kind": "number",
+          "expected": "1"
+        }
+      }
+    },
+    "50aa42ca97d2df48cc9fbcba6db664fc12e9736277ababd4e0957e642557bc17": {
+      "question_label": "Q17",
+      "version": "hangzhou-q17-review-v1",
+      "prompt": "P(m,n) 在 x+2y=6 上，过 P 作圆 O: x²+y²=4 的两条切线，切点为 A、B。（1）若四边形 PAOB 面积为 4，求 P 的坐标。（2）Q 在 (x−8/3)²+(y−4)²=1 上，求 Q 到直线 AB 的距离最大值。",
+      "checks": {
+        "global_upper_bound": {
+          "point": "2.3",
+          "condition": "证明所有可变直线 AB 及允许的 Q 的距离有统一上界，例如 AB 恒过 E，故圆心到 AB 的距离至多为 CE；只分析固定 AB 不够。"
+        },
+        "attainment": {
+          "point": "2.3",
+          "condition": "证明上界确实能达到，例如存在允许的 AB 过 E 且垂直 CE，并能在圆上取到 CE+1 对应的点；允许等价最值论证。"
+        },
+        "includes_radius": {
+          "point": "2.3",
+          "condition": "从圆心到直线的距离过渡到圆上点到直线的最大距离时，半径项处理正确，或有等价论证。"
+        },
+        "maximum": {
+          "point": "2.4",
+          "condition": "明确将数值写为最大距离，提取该数值。",
+          "kind": "number",
+          "expected": "13/3"
+        }
+      }
+    },
+    "955ba8d071a5ccde00f8de768d948151153a8b415490bf15e88284a76901649b": {
+      "question_label": "Q18",
+      "version": "hangzhou-q18-review-v1",
+      "prompt": "梯形 ABCD 中，AB∥CD、AB=BC=AD=2、CD=4。E 是 CD 中点，△DAE 沿 AE 翻折到△PAE，且 PB=√6。（1）证平面 PAE⊥平面 ABCE。（2）平面 α 分别与 PE、PB、EC 交于 S、T、R，PS/PE=BT/BP=ER/EC=λ∈(0,1)。（i）λ=1/2 时求 AC 与平面 α 所成角的正弦。（ii）是否存在 λ 使△STR 为直角三角形，若存在求全部可行值。",
+      "checks": {
+        "two_perpendiculars": {
+          "point": "1.2",
+          "condition": "同一直线垂直于同一目标平面内两条相交直线的两个事实均有卷面依据，或用法向量等价证明。"
+        },
+        "planes": {
+          "point": "1.3",
+          "condition": "说明该垂线位于另一目标平面内，并用此事实完成面面垂直证明，或给出等价论证。"
+        },
+        "normal_vector": {
+          "point": "2i.2",
+          "condition": "用截面内两个独立方向确定法向量并据此计算 AC 的线面角，或有等价几何论证。"
+        },
+        "sine": {
+          "point": "2i.3",
+          "condition": "提取学生明确写出的线面角正弦，保留根号和分母。",
+          "kind": "number",
+          "expected": "2√13/13"
+        },
+        "other_vertices": {
+          "point": "2ii.3",
+          "condition": "覆盖其余可能直角顶点并排除无解情况，或有等价完备的分类论证。"
+        },
+        "parameter_range": {
+          "point": "2ii.3",
+          "condition": "对所得候选应用 0<λ<1，说明保留和排除的根。"
+        }
+      }
+    },
+    "2b359af478a69359bc1f5658821bb8320737e31567abcf406a946d26cb8d9075": {
+      "question_label": "Q19",
+      "version": "hangzhou-q19-review-v1",
+      "prompt": "椭圆的一个顶点为 (2,0)，离心率为 √2/2。过 A=(1,0) 的非竖直直线 l 交椭圆于 B、C，B 在 x 轴上方，D 为 B 关于 x 轴的对称点，DC 交 x 轴于 Q。（1）求椭圆方程。（2）若 |S_ABQ−S_ACQ|=1，求 l 的斜率。（3）证明△QBC 的重心轨迹具有中心对称性。",
+      "checks": {
+        "semiaxes": {
+          "point": "1.1",
+          "condition": "由题设推出 a²=4 和 b²=2，或给出同等的可核对推导；区分指数和数值。"
+        },
+        "central_symmetry": {
+          "point": "3.4",
+          "condition": "说明任意允许点的中心对称像仍为允许点，保持轨迹限制，或用等价参数映射。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+apig_sdk/: Huawei official API Gateway Python signing SDK 2.0.7.
+Downloaded unchanged from https://obs.cn-north-1.myhuaweicloud.com/apig-sdk/ApiGateway-python-sdk.zip on 2026-12-02.
+Source guide: https://support.huaweicloud.com/devg-apisign/api-sign-sdk-python.html
+Only four runtime source files are included; vendor copyright notices retained. No vendor demo or tests were run.
+OBS SDK source 3.26.6 inspected for method signatures, TLS verification and signed URL parameters; package is installed by requirements-client.txt, not vendored.

@@ -1,0 +1,446 @@
+[
+ {
+  "key": "extra01_s40_p1c3_b03",
+  "id": "extra01_s40_p1c3_b03",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra01_s40_p1c3_b03.png",
+  "gold": "CD=\\frac{ab}{a+b}",
+  "source": "outputs/anon100/blocks/s40_p1c3_b03.jpg",
+  "box": [
+   255,
+   0,
+   375,
+   48
+  ],
+  "sha256": "c07530718654305d06f09260b99c2c7613f22e87971b7364229ddb46891e774e",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra02_s40_p1c3_b03",
+  "id": "extra02_s40_p1c3_b03",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra02_s40_p1c3_b03.png",
+  "gold": "\\frac{a}{\\sin A}=2R=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}",
+  "source": "outputs/anon100/blocks/s40_p1c3_b03.jpg",
+  "box": [
+   393,
+   104,
+   625,
+   153
+  ],
+  "sha256": "3f5aaa0aa6412b16d7fe0411c2c272474d8996351dc8765bafbf502c6b354fc5",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra03_s96_p1c3_b02",
+  "id": "extra03_s96_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra03_s96_p1c3_b02.png",
+  "gold": "c^2=b^2+4a^2-2ab",
+  "source": "outputs/anon100/blocks/s96_p1c3_b02.jpg",
+  "box": [
+   220,
+   5,
+   465,
+   55
+  ],
+  "sha256": "085080fcbb41d8e4ced60071999340d01f56d783efc922894bd9d3547de00aa3",
+  "reference_status": "assistant_verified_pending_user_review",
+  "review_note": "复核：裁图完整含 -2ab，与 gold 一致；先前判为越界是缩略图误读。"
+ },
+ {
+  "key": "extra04_s96_p1c3_b02",
+  "id": "extra04_s96_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra04_s96_p1c3_b02.png",
+  "gold": "\\therefore a=b",
+  "source": "outputs/anon100/blocks/s96_p1c3_b02.jpg",
+  "box": [
+   435,
+   38,
+   515,
+   73
+  ],
+  "sha256": "a834c24fa8ab82eeb0969a1486332ce1288c26c38ece2245948b380120de5428",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra05_s96_p1c3_b02",
+  "id": "extra05_s96_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra05_s96_p1c3_b02.png",
+  "gold": "\\therefore\\angle C=120^\\circ",
+  "source": "outputs/anon100/blocks/s96_p1c3_b02.jpg",
+  "box": [
+   515,
+   25,
+   620,
+   70
+  ],
+  "sha256": "a78ec378692f9f50952fb09bb8c056896455a4931d6c55d9df7cb72025b10050",
+  "reference_status": "assistant_verified_pending_user_review",
+  "review_note": "裁图右端带入一条印刷竖线，建议右缩 18px；字面与 gold 一致。",
+  "box_before": [
+   515,
+   25,
+   638,
+   70
+  ]
+ },
+ {
+  "key": "extra06_s96_p1c3_b02",
+  "id": "extra06_s96_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra06_s96_p1c3_b02.png",
+  "gold": "\\angle B=30^\\circ",
+  "source": "outputs/anon100/blocks/s96_p1c3_b02.jpg",
+  "box": [
+   470,
+   74,
+   580,
+   109
+  ],
+  "sha256": "24ce33b16976b6c20109225dab7e0261784f2690f3bc038459b8d434ec4f5334",
+  "reference_status": "assistant_verified_pending_user_review",
+  "review_note": "∠B 的 B 写成小写形态，按上下文记作大写 B。"
+ },
+ {
+  "key": "extra07_s152_p1c2_b01",
+  "id": "extra07_s152_p1c2_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra07_s152_p1c2_b01.png",
+  "gold": "0.55+30n=1",
+  "source": "outputs/anon100/blocks/s152_p1c2_b01.jpg",
+  "box": [
+   74,
+   46,
+   257,
+   87
+  ],
+  "sha256": "115848e852ff435b75021262694896d650efbf91a87233f7129958c1b6c54dca",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra08_s152_p1c2_b01",
+  "id": "extra08_s152_p1c2_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra08_s152_p1c2_b01.png",
+  "gold": "30n=0.45",
+  "source": "outputs/anon100/blocks/s152_p1c2_b01.jpg",
+  "box": [
+   292,
+   46,
+   403,
+   87
+  ],
+  "sha256": "8055856cad7757b1450c6cc3297e8f5c9c13e1a47dbab8c81109de7ef48de80d",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra09_s152_p1c2_b01",
+  "id": "extra09_s152_p1c2_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra09_s152_p1c2_b01.png",
+  "gold": "10n=0.15",
+  "source": "outputs/anon100/blocks/s152_p1c2_b01.jpg",
+  "box": [
+   430,
+   46,
+   520,
+   87
+  ],
+  "sha256": "453d69c590093fa57b1bc46db275d0f184bb7e143fd6545f033c839d3a19ef59",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra10_s152_p1c2_b01",
+  "id": "extra10_s152_p1c2_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra10_s152_p1c2_b01.png",
+  "gold": "m=3n=0.03",
+  "source": "outputs/anon100/blocks/s152_p1c2_b01.jpg",
+  "box": [
+   74,
+   96,
+   225,
+   128
+  ],
+  "sha256": "f15158c9cf9989b8c92b60bcd9d2e40e939b1a88d823b3fcbf52be76dfb30267",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra11_s208_p1c3_b03",
+  "id": "extra11_s208_p1c3_b03",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra11_s208_p1c3_b03.png",
+  "gold": "\\therefore CD_{max}=1",
+  "source": "outputs/anon100/blocks/s208_p1c3_b03.jpg",
+  "box": [
+   450,
+   43,
+   600,
+   88
+  ],
+  "sha256": "1d49426ffe0aaacf625d3e97500da8e484a0199292adc2fe25e261291ad08f51",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra12_s264_p1c3_b01",
+  "id": "extra12_s264_p1c3_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra12_s264_p1c3_b01.png",
+  "gold": "=m^2+n^2+mn",
+  "source": "outputs/anon100/blocks/s264_p1c3_b01.jpg",
+  "box": [
+   88,
+   102,
+   270,
+   145
+  ],
+  "sha256": "fc31d50a9b1ff628b38d212e20c48e828f351d47dc8b3a8a4cd9673c3e82c0f8",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra13_s264_p1c3_b01",
+  "id": "extra13_s264_p1c3_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra13_s264_p1c3_b01.png",
+  "gold": "\\cos\\theta=\\frac{4a^2+a^2-m^2}{2\\times2a\\times a}",
+  "source": "outputs/anon100/blocks/s264_p1c3_b01.jpg",
+  "box": [
+   52,
+   159,
+   251,
+   218
+  ],
+  "sha256": "f293c6e00fa6a6a429c750cc76217990369729c59326f8077b777b5709f16c1e",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra14_s264_p1c3_b01",
+  "id": "extra14_s264_p1c3_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra14_s264_p1c3_b01.png",
+  "gold": "\\cos\\alpha=\\frac{a^2+a^2-n^2}{2\\times a\\times a}",
+  "source": "outputs/anon100/blocks/s264_p1c3_b01.jpg",
+  "box": [
+   53,
+   221,
+   250,
+   284
+  ],
+  "sha256": "8be665de5ca049a573aa29d48a3c3eaefecbb1ebdd568cca01b64d5f3bd4f4d8",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra15_s320_p1c3_b02",
+  "id": "extra15_s320_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra15_s320_p1c3_b02.png",
+  "gold": "\\because C=\\frac{2}{3}\\pi",
+  "source": "outputs/anon100/blocks/s320_p1c3_b02.jpg",
+  "box": [
+   30,
+   4,
+   159,
+   42
+  ],
+  "sha256": "313ca6d462b04df8e5b79418755beef93df746bcb23dfdcbfe6e022eeb6f6b15",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra16_s320_p1c3_b02",
+  "id": "extra16_s320_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra16_s320_p1c3_b02.png",
+  "gold": "\\therefore\\angle A=\\frac{\\pi}{3}-\\theta",
+  "source": "outputs/anon100/blocks/s320_p1c3_b02.jpg",
+  "box": [
+   35,
+   43,
+   185,
+   81
+  ],
+  "sha256": "0cdda961984e34f1e22cd521b5efd614341ea1844e54db724342236ab7be6bf1",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra17_s320_p1c3_b02",
+  "id": "extra17_s320_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra17_s320_p1c3_b02.png",
+  "gold": "\\angle ACD=\\frac{2\\pi}{3}-\\theta",
+  "source": "outputs/anon100/blocks/s320_p1c3_b02.jpg",
+  "box": [
+   50,
+   81,
+   240,
+   126
+  ],
+  "sha256": "9bc26756a482e4ee6154f7f6c4fc0d9e20da406457ec543bad4abb41ca380d53",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra18_s320_p1c3_b02",
+  "id": "extra18_s320_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra18_s320_p1c3_b02.png",
+  "gold": "a^2+b^2=12-ab",
+  "source": "outputs/anon100/blocks/s320_p1c3_b02.jpg",
+  "box": [
+   328,
+   14,
+   532,
+   57
+  ],
+  "sha256": "1ceaef3a2e44df3dbd56fcd2d1b0cbbdd842d45da3727e7f903821be091e57c7",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra19_s320_p1c3_b02",
+  "id": "extra19_s320_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra19_s320_p1c3_b02.png",
+  "gold": "CD=\\frac{ab}{\\sqrt{12-ab}}",
+  "source": "outputs/anon100/blocks/s320_p1c3_b02.jpg",
+  "box": [
+   386,
+   164,
+   535,
+   221
+  ],
+  "sha256": "1701e9028267c60b0726d28fe2ab31186babb0c8d67b250a9ec8d045b2912758",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra20_s376_p1c3_b02",
+  "id": "extra20_s376_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra20_s376_p1c3_b02.png",
+  "gold": "\\frac{\\sqrt3}{2}-\\frac12\\tan\\alpha=\\frac{\\sqrt3}{3}",
+  "source": "outputs/anon100/blocks/s376_p1c3_b02.jpg",
+  "box": [
+   110,
+   78,
+   356,
+   135
+  ],
+  "sha256": "732a3ec748820daa3a5468d9627bf305a450fa3cfc58effd0dd7164c6c2cf198",
+  "reference_status": "assistant_verified_pending_user_review",
+  "review_note": "复核：裁图完整含 =√3/3。"
+ },
+ {
+  "key": "extra21_s376_p1c3_b02",
+  "id": "extra21_s376_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra21_s376_p1c3_b02.png",
+  "gold": "\\alpha=30^\\circ",
+  "source": "outputs/anon100/blocks/s376_p1c3_b02.jpg",
+  "box": [
+   190,
+   220,
+   280,
+   255
+  ],
+  "sha256": "143706d4d234a25389967d58d006a6c85b7d8f355741d01dc772374b2887124e",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra22_s376_p1c3_b02",
+  "id": "extra22_s376_p1c3_b02",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra22_s376_p1c3_b02.png",
+  "gold": "\\therefore\\angle DCB=30^\\circ",
+  "source": "outputs/anon100/blocks/s376_p1c3_b02.jpg",
+  "box": [
+   114,
+   255,
+   260,
+   295
+  ],
+  "sha256": "7a3f8e35e583fd071ea22103e1778c45522d2d8f806b8e3daeeaf449c936e368",
+  "reference_status": "assistant_verified_pending_user_review"
+ },
+ {
+  "key": "extra23_s600_p1c3_b01",
+  "id": "extra23_s600_p1c3_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra23_s600_p1c3_b01.png",
+  "gold": "x=\\sqrt3",
+  "source": "outputs/anon100/blocks/s600_p1c3_b01.jpg",
+  "box": [
+   211,
+   151,
+   308,
+   194
+  ],
+  "sha256": "340a7fe616dd4849db2e27c13815feac5bca0456e339c9b9e5edf7e58dbcd53b",
+  "reference_status": "assistant_verified_pending_user_review",
+  "review_note": "√3 的 3 写成 5 形，字形两可，保留 3（与解答一致）。"
+ },
+ {
+  "key": "extra24_s600_p1c3_b01",
+  "id": "extra24_s600_p1c3_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra24_s600_p1c3_b01.png",
+  "gold": "\\therefore CD=\\frac{\\sqrt3\\times\\sin\\frac\\pi6}{\\sin\\frac\\pi3}=1",
+  "source": "outputs/anon100/blocks/s600_p1c3_b01.jpg",
+  "box": [
+   29,
+   211,
+   278,
+   266
+  ],
+  "sha256": "f7f9294895daf7850b4865b796299a8f98014449798bad7a1cc85cb1a7bbed37",
+  "reference_status": "assistant_verified_pending_user_review",
+  "review_note": "gold 带 ∴ 但裁图从 CD 起，已左扩 26px 把 ∴ 纳入。",
+  "box_before": [
+   55,
+   211,
+   278,
+   266
+  ]
+ },
+ {
+  "key": "extra25_s712_p1c2_b01",
+  "id": "extra25_s712_p1c2_b01",
+  "variant": "screening",
+  "kind": "screening",
+  "image": "outputs/scratch_formula/diagnosis/inputs/extra25_s712_p1c2_b01.png",
+  "gold": "0.75-0.1-0.15-0.35=0.15",
+  "source": "outputs/anon100/blocks/s712_p1c2_b01.jpg",
+  "box": [
+   15,
+   1,
+   286,
+   43
+  ],
+  "sha256": "d7513b775659b6c37f2a989e767242fa61109a9f2a71031c42be515eb88b8b15",
+  "reference_status": "assistant_verified_pending_user_review",
+  "review_note": "复核：裁图完整含 =0.15。"
+ }
+]

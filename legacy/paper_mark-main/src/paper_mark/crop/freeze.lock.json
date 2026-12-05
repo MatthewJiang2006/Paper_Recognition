@@ -1,0 +1,20 @@
+{
+  "_readme": "crop 模块的冻结指纹。改动任何文件后本文件会失配，用 tools/verify_freeze.py 校验。重新生成用 --update。",
+  "module": "crop",
+  "version": "3.4",
+  "tag": "crop-v2.0",
+  "file_count": 11,
+  "files": {
+    "README.md": "9be21e77912860bd4c0d89b16339f5d7fa7a96ff9e4c2ac76ccc2824b8653753",
+    "__init__.py": "6a9015114e3e42c9c8212107a95144aeb0c3f14a0eff6fbdfa70eb0c56792854",
+    "stitch.py": "2ec0e08ebab1b1fd694dc00d9561f55a1b756db006663032f4b22e3dc875b015",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_stitch.py": "4d61e58a9565ad965e149bc5c09ad718b5aa1a37058473ae3ec97ea84b81f4f1",
+    "tests/test_template.py": "5bb5316ae401396ea9047a0f9c5177ed87eee9abb21713d4fb64ed08260eb611",
+    "tools/build_question_map.py": "0a9cc425096b5bc048b6bf49fced410121b97e017d1bb9ce4e63c5ce93784e71",
+    "tools/make_paper_sheet.py": "5019b5dd8cb6ec95481cb4368037407479c7343281e7a2d7e0b9b779dd28e254",
+    "tools/make_template_sheet.py": "6f26b3119ff6c13441c3f968142fc4023b0a3cab67b73410c7387f59bf6ae0a5",
+    "tools/verify_freeze.py": "d2a1bcdb256a6578fe72e6067285c9dbb67e8536df65d7685a6278de1263c8b5",
+    "verify.py": "0944f01b91450eff64cc3224b6193f293eed3c517fe7da34a878c714f013b295"
+  }
+}

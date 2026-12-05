@@ -1,0 +1,75 @@
+{
+  "document_kind": "actual_console_contract_with_documented_image_and_SSE_details",
+  "observed_on": "2026-12-02",
+  "workspace_inspected": true,
+  "configured_in_console": true,
+  "skill_uploaded": true,
+  "published": true,
+  "runtime_executed": false,
+  "region": "cn-southwest-2",
+  "workflow_id": "b5d1bf59-8ca2-4875-9d8b-ae197d60ae4d",
+  "version_id": "1796212871940",
+  "version_name": "v20261202200056",
+  "runtime_id": "6350bb97-e6f7-412f-965a-7841460d0e7e",
+  "runtime_name": "agent-arts-5e9e08c5475545d494aeed82d4ece252",
+  "gateway_id": "113d12d5-55fc-445a-8bc7-5ed9a57cfe96",
+  "full_url": "https://defaultgw-geytgzbrgj.cn-southwest-2.huaweicloud-agentarts.com/runtimes/agent-arts-5e9e08c5475545d494aeed82d4ece252/invocations?version=1796212871940",
+  "http_method": "POST",
+  "auth_type": "IAM",
+  "auth_header_name": "Authorization",
+  "auth_value_format_redacted": "V11-HMAC-SHA256 Access=<REDACTED_AK>, SignedHeaders=<SDK-generated>, Signature=<REDACTED_SIGNATURE>",
+  "headers": {
+    "Content-Type": "application/json",
+    "X-Sdk-Date": "<SDK-generated UTC timestamp>",
+    "X-Sdk-Content-Sha256": "UNSIGNED-PAYLOAD",
+    "x-hw-agentarts-session-id": "<32 lower-case hex characters, fresh per request>",
+    "X-Invoke-Mode": "published",
+    "X-Security-Token": "<REDACTED_STS_TOKEN, only for temporary credentials>"
+  },
+  "request_body_with_fields_and_paths": {
+    "inputs": {
+      "request_id": "<request_id>",
+      "anonymous_id": "<anonymous_id>",
+      "question_no": 17,
+      "image": [
+        "<private OBS signed HTTPS GET URL, PNG/JPEG, expires 900s>"
+      ],
+      "question_text": "<question_text>",
+      "reference_solution": "<reference_solution>",
+      "rubric": "<rubric>"
+    }
+  },
+  "image_transport": "client verifies original bytes -> private OBS putContent -> createSignedUrl(GET, expires=900) -> inputs.image=[signedUrl] -> native File/Image handling -> both LLM visual inputs -> delete temporary object",
+  "platform_file_upload_endpoint_used": false,
+  "image_input_reference_mapping": {
+    "N02": "node_start.image",
+    "N04": "node_start.image",
+    "platform_file_id_is_model_image_url": false
+  },
+  "response_envelope": {
+    "transport": "SSE",
+    "final_event": "workflow_finished",
+    "success_status": {
+      "code": 1,
+      "desc": "succeeded"
+    },
+    "business_json_string_path": "$.data.outputs.responseContent",
+    "required_terminal_event": "end"
+  },
+  "platform_failures": [
+    "HTTP non-2xx",
+    "SSE error/exception",
+    "workflow_finished failed/waiting",
+    "missing workflow_finished or end",
+    "invalid JSON/envelope/business schema",
+    "timeout/connection/TLS"
+  ],
+  "console_example_is_generic_query_only": true,
+  "schema_forwarding_to_supplier_verified_by_model_call": false,
+  "notes": [
+    "No grading API invocation.",
+    "Start image native type and both visual references checked in actual console; image URL body and SSE event paths supplemented by official documentation.",
+    "No source student images or signed URLs stored in handoff.",
+    "PAPERMARK_OBS_BUCKET, endpoint and caller IAM credentials remain user environment configuration."
+  ]
+}

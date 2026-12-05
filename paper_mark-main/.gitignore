@@ -1,0 +1,145 @@
+# ---------------------------------------------------------------------------
+# 这个仓库要做什么：
+#   * 代码、脚本、测试、文档 —— 入库，队友 clone 下来就能看/能跑
+#   * 两份 Markdown 校对文档 + 它们引用的裁图 —— **必须入库**，队友靠这个做标注
+#   * 模型权重、虚拟环境、真实学生原始扫描件 —— **绝不入库**
+# 估算：入库部分约 60 MB（500 张裁图 + 30 张整页渲染 + 少量 JSON）
+# ---------------------------------------------------------------------------
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------- 模型权重 ----------
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# ---------- 原始数据 ----------
+# 真实学生的答题卡扫描件（含姓名、班级等个人信息）：只留在本机，不上 GitHub。
+# 标注要用的裁图在 outputs/dataset/images/，整页对照在 outputs/pdf_pages/，都不在这里。
+data/
+
+# ---------- 运行产物（可重生成）----------
+outputs/markdown/
+outputs/json/
+outputs/logs/
+outputs/compare/
+outputs/compare_test/
+outputs/dataset/assets/
+/outputs/dataset/drafts_lora.json
+/outputs/dataset/eval_result_*.json
+/outputs/dataset/preds_*.json
+/outputs/dataset/report_eval_*.html
+/outputs/formula_testset/eval/
+*.log
+
+# 临时试验产物（分栏试切、单学生试跑等），不进仓库
+outputs/scratch_*/
+
+# 本地转写、评分与训练实验结果（可能包含学生作答和裁图）
+outputs/math50_*/
+outputs/assistant_standard_transcription_*/
+outputs/blind_transcription_review/
+outputs/grading_pilot_*/
+# 阅卷试验目录默认忽略，含逐行置信度试验和 Codex 仲裁的答题图、模型返回、历史成绩及报告。
+# 下列例外用于保留随仓库分发的 Q15、Q16 试算脚本和候选细则。
+outputs/grading_runs/*
+!outputs/grading_runs/q15_*/
+outputs/grading_runs/q15_*/*
+!outputs/grading_runs/q15_*/*.py
+!outputs/grading_runs/q15_rubric_inference/focused_rule.json
+!outputs/grading_runs/q16_trial/
+outputs/grading_runs/q16_trial/*
+!outputs/grading_runs/q16_trial/trial.py
+!outputs/grading_runs/q16_trial/rubric.json
+!outputs/grading_runs/q16_trial/flash_comparison/
+outputs/grading_runs/q16_trial/flash_comparison/*
+!outputs/grading_runs/q16_trial/flash_comparison/compare.py
+
+# ---------- 匿名块（杭州卷）----------
+# 入库：outputs/anon100/ 下的块图、金标、清单——队友标注要用（见 ANNOTATION.md）
+# 不入库：增强副本与 KaTeX 副本可由脚本一键重生成；试验性目录直接丢弃
+outputs/anon100/blocks_aug/
+outputs/anon100/assets/
+/outputs/anon100/drafts_probe.json
+/outputs/anon100/gold_ai_scores.json
+/outputs/anon100/gold_aug.json
+/outputs/anon100/manifest_augtrain.json
+/outputs/anon100/metric_v*.json
+/outputs/anon100/report_blocks.html
+/outputs/anon100/report_gold30*.html
+outputs/anon/
+outputs/anon_probe/
+outputs/anon_test/
+outputs/anon_tangshan/
+
+# ---------- 本地缓存 / 回收站 ----------
+.cache/
+.workbuddy/
+.Trash-*/
+.local/
+
+# ---------- 本地配置 / 密钥 ----------
+.env
+.env.*
+!.env.example
+
+# ---------- 编辑器 / 系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---------- 标注批次（outputs/annotation_batch_*）----------
+# **必须入库**（队友 clone 后双击 review_*.html 就能标注，不装 Python）：
+#   manifest.json              抽样清单，唯一权威来源
+#   drafts.json                识别草稿（分片的合并结果）
+#   blocks/*.jpg               每条的裁图，页面直接引用
+#   assets/katex/              页面离线渲染依赖——删了公式就不显示，别排除
+#   review_A|B|C.html          校对页
+#   review_export_batch_*.json 各人交回的标注导出
+#   reviewed/**                合并产物（manifest/gold/excluded/changes/summary）
+# 不入库：临时看图页、测试导出、草稿分片（drafts.json 已合并，分片只是过程）
+outputs/annotation_batch_*/_*.html
+outputs/annotation_batch_*/_test_*.json
+outputs/annotation_batch_*/drafts_parts/
+
+# ---------- 临时文件 ----------
+# 阅卷脚本在 --out 指定的目录中创建的运行锁。
+.run.lock
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# ---------------------------------------------------------------------------
+# 以下目录是**有意入库**的，别在上面加规则把它们排除掉：
+#   outputs/gold_docs/*.md          两份标注文档
+#   outputs/dataset/images/*.jpg    标注文档引用的 500 张裁图
+#   outputs/dataset/*.json          manifest / gold / 草稿
+#   outputs/pdf_pages/**/*.jpg      文档里「看整页原图」的链接目标
+# 想临时排除某个人的标注文件时，直接在下面加一行：
+# outputs/gold_docs/校对_A_第1人.md
+# ---------------------------------------------------------------------------

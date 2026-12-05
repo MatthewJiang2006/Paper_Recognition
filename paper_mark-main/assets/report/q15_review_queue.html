@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 15 题人工复核</title>
+<style>
+:root{color-scheme:light;--ink:#162b2e;--muted:#4c6264;--line:#d3dedc;--paper:#fff;--surface:#f3f7f5;--accent:#075d4b;--tint:#e6f2ed}
+*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.55 "Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+header{padding:1.6rem max(1rem,calc((100vw - 1260px)/2));background:var(--paper);border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}h1{font-size:1.7rem}h2{font-size:1.4rem}h3{font-size:1.12rem}
+.page{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:1.2rem;max-width:1260px;margin:1.2rem auto;padding:0 1rem}
+nav,.panel,.item{background:var(--paper);border:1px solid var(--line);border-radius:.7rem}
+nav{align-self:start;position:sticky;top:1rem;padding:.8rem;max-height:calc(100vh - 2rem);overflow:auto}
+.nav-title{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.6rem}
+.case{display:flex;justify-content:space-between;gap:.5rem;width:100%;border:0;text-align:left;margin:.12rem 0}
+.case[aria-current="true"]{background:var(--tint);color:var(--accent);font-weight:700}
+.panel,.item{padding:1rem;margin-bottom:1rem}.bar,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.bar{justify-content:space-between}.controls{margin-top:.7rem}.muted,small{color:var(--muted)}
+.item h3{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.category{font-size:.8rem;font-weight:600;padding:.12rem .5rem;background:var(--tint);border-radius:.9rem;color:var(--accent)}
+.item .reason{margin:.3rem 0 .65rem}.work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1rem}
+figure{margin:0;min-width:0}img{display:block;max-width:100%;height:auto;border:1px solid var(--line);background:white}figcaption{margin-top:.35rem}
+.model{margin:0;padding:.55rem .7rem;background:var(--surface);border:1px solid var(--line);border-radius:.4rem;overflow-wrap:anywhere;font-size:.9rem}
+.model + .model{margin-top:.45rem}.model dl{margin:.35rem 0 0}.model dt{font-weight:600}.model dd{margin:0 0 .35rem}.model dd:last-child{margin-bottom:0}
+a,summary{color:var(--accent)}summary{cursor:pointer}details{margin-top:.65rem}.full{max-height:65vh;overflow:auto;margin-top:.45rem}
+button,select,textarea{font:inherit;color:inherit}button,select{padding:.35rem .65rem;border:1px solid var(--line);border-radius:.4rem;background:white}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.5}.primary{color:white;background:var(--accent);border-color:var(--accent)}
+textarea{display:block;width:100%;min-height:3.1rem;margin-top:.25rem;padding:.4rem .55rem;border:1px solid var(--line);border-radius:.4rem;resize:vertical}
+.note{display:block;margin-top:.45rem}.score{font-weight:700;color:var(--accent)}.warning{color:#8a341c}.confirmed{padding-left:1.4rem;margin:.45rem 0 0;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid #227e6b;outline-offset:2px}
+@media(max-width:830px){.page{grid-template-columns:1fr}nav{position:static;max-height:14rem}.work{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>第 15 题人工复核</h1>
+  <p class="muted">先看手写原图，再按试算细则选择本项分数。无法确认时可标记为仍需复核。</p>
+</header>
+<div class="page">
+  <nav aria-label="答题卡列表">
+    <div class="nav-title"><strong>答题卡</strong><small id="progress"></small></div>
+    <div id="cases"></div>
+  </nav>
+  <main id="paper"></main>
+</div>
+<script type="application/json" id="queue">__Q15_CASES__</script>
+<script>
+"use strict";
+const queue = JSON.parse(document.querySelector("#queue").textContent);
+const batch = "__Q15_BATCH__";
+const storeKey = "papermark-q15-review-" + batch;
+const paper = document.querySelector("#paper");
+const papers = document.querySelector("#cases");
+let saved = {};
+let storageAvailable = true;
+let current = 0;
+try {
+  const data = JSON.parse(localStorage.getItem(storeKey) || "{}");
+  if (data && typeof data === "object") saved = data;
+} catch {
+  storageAvailable = false;
+}
+
+function escapeText(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function entry(row, item) {
+  const stored = saved[row.id]?.[item.part] || {};
+  const choice = stored.choice === "hold" || item.options.includes(stored.choice) ? stored.choice : "";
+  return {choice, note: typeof stored.note === "string" ? stored.note : ""};
+}
+
+function paperScore(row) {
+  const choices = row.items.map(item => entry(row, item).choice);
+  const added = choices.filter(value => typeof value === "number").reduce((sum, value) => sum + value, 0);
+  const complete = choices.every(value => typeof value === "number");
+  return {added, total: complete ? row.base + added : null, complete,
+          hold: choices.includes("hold"), modified: choices.some(value => value !== "")};
+}
+
+function refreshStatus() {
+  const row = queue[current];
+  const score = paperScore(row);
+  document.querySelector("#progress").textContent =
+    queue.filter(row => paperScore(row).complete).length + " / " + queue.length + " 已完成";
+  papers.innerHTML = queue.map((row, index) => {
+    const status = paperScore(row);
+    const label = status.complete ? "已完成" : status.hold ? "仍需复核" : status.modified ? "复核中" : row.items.length + " 项待看";
+    return '<button type="button" class="case" data-index="' + index + '" aria-current="' +
+      (index === current) + '"><span>编号 ' + escapeText(row.id) + '</span><small>' + label + '</small></button>';
+  }).join("");
+  document.querySelector("#total").textContent = score.complete ? "复核后总分 " + score.total + " / 13" :
+    "已确认 " + row.base + " 分 + 本次已判 " + score.added + " 分 · 总分待定";
+  document.querySelector("#storage").textContent = storageAvailable ? "" : "浏览器无法保存本机进度，请在关闭前导出。";
+}
+
+function saveEntry(item, value) {
+  const row = queue[current];
+  saved[row.id] ??= {};
+  saved[row.id][item.part] = {...entry(row, item), ...value};
+  try {
+    localStorage.setItem(storeKey, JSON.stringify(saved));
+  } catch {
+    storageAvailable = false;
+  }
+  refreshStatus();
+}
+
+function renderModels(item) {
+  return Object.entries(item.readings).map(([model, fields]) => {
+    const lines = Object.entries(fields).map(([label, [value, quote]]) => {
+      const reading = value === "-" ? "模型认为未写" : value === "?" ? "模型没读准" : value;
+      return "<dt>" + escapeText(label) + "</dt><dd>" + escapeText(reading) +
+        (quote && quote !== value ? '<br><span class="muted">模型引文 ' + escapeText(quote) + "</span>" : "") + "</dd>";
+    }).join("");
+    return '<section class="model"><strong>' + escapeText(model) + '</strong><dl>' + lines + '</dl></section>';
+  }).join("");
+}
+
+function renderItem(row, item) {
+  const state = entry(row, item);
+  const options = [["", "选择分数"], ...item.options.map(points => [points, points + " 分"]), ["hold", "仍需复核"]];
+  const menu = options.map(([value, label]) =>
+    '<option value="' + value + '"' + (state.choice === value ? ' selected' : '') + '>' + label + '</option>'
+  ).join("");
+  const full = escapeText(row.full);
+  const view = item.crop
+    ? '<figure><a href="' + escapeText(item.crop) + '" target="_blank" rel="noopener">' +
+      '<img src="' + escapeText(item.crop) + '" alt="待核对笔迹的局部截图"></a><figcaption>' +
+      '<a href="' + full + '" target="_blank" rel="noopener">打开第 15 题整图</a></figcaption></figure>'
+    : '<figure><p class="muted">请看第 15 题整图，局部位置未能确认。</p>' +
+      '<div class="full"><a href="' + full + '" target="_blank" rel="noopener">' +
+      '<img src="' + full + '" alt="第 15 题整图，点击放大"></a></div></figure>';
+  return '<section class="item" data-part="' + escapeText(item.part) + '"><h3>' + escapeText(item.label) +
+    ' <span class="category">' + escapeText(item.category) + '</span></h3><p class="reason">' + escapeText(item.reason) +
+    '</p><div class="work">' + view + '<div>' + renderModels(item) + '</div></div>' +
+    '<div class="controls"><label>本项得分 <select>' + menu + '</select></label>' +
+    '<small>' + escapeText(item.rule) + '</small></div><label class="note">复核备注（可选）' +
+    '<textarea placeholder="记下实际看到的内容或判分依据">' + escapeText(state.note) + '</textarea></label></section>';
+}
+
+function showCase(index) {
+  if (index < 0 || index >= queue.length) return;
+  current = index;
+  const row = queue[current];
+  const confirmed = row.confirmed.map(item => {
+    const quotes = Object.entries(item.quotes).filter(([, quote]) => quote)
+      .map(([label, quote]) => escapeText(label) + " " + escapeText(quote)).join(" · ");
+    return "<li>" + escapeText(item.label) + " · " + item.score + " 分" + (quotes ? " · " + quotes : "") + "</li>";
+  }).join("");
+  paper.innerHTML = '<section class="panel"><div class="bar"><div><h2>答题卡 ' + escapeText(row.id) +
+    '</h2><p id="total" class="score" aria-live="polite"></p></div><div class="controls">' +
+    '<button type="button" data-action="previous"' + (index === 0 ? ' disabled' : '') + '>上一份</button>' +
+    '<button type="button" data-action="next"' + (index === queue.length - 1 ? ' disabled' : '') + '>下一份</button>' +
+    '<button type="button" class="primary" data-action="export">导出复核记录</button></div></div>' +
+    '<p id="storage" class="warning" role="status"></p><details><summary>两模型一致的评分点</summary>' +
+    '<ul class="confirmed">' + confirmed + '</ul></details></section>' +
+    row.items.map(item => renderItem(row, item)).join("");
+  refreshStatus();
+}
+
+function openCase(index) {
+  if (!queue[index]) return;
+  const hash = "#s" + queue[index].id;
+  if (location.hash !== hash) location.hash = hash;
+  else showCase(index);
+}
+
+function readHash() {
+  const index = queue.findIndex(row => location.hash === "#s" + row.id);
+  showCase(index < 0 ? 0 : index);
+  window.scrollTo(0, 0);
+}
+
+function exportReview() {
+  const rows = queue.map(row => {
+    const score = paperScore(row);
+    return {student: row.id, status: score.complete ? "completed" : score.hold ? "needs_review" : "pending",
+      confirmed_score: row.base, total: score.total, items: row.items.map(item => {
+        const state = entry(row, item);
+        return {part: item.part, status: state.choice === "hold" ? "needs_review" :
+          typeof state.choice === "number" ? "scored" : "pending",
+          score: typeof state.choice === "number" ? state.choice : null, note: state.note};
+      })};
+  });
+  const data = JSON.stringify({question: 15, batch, exported_at: new Date().toISOString(), rows}, null, 2);
+  const url = URL.createObjectURL(new Blob([data], {type: "application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "q15-review-" + batch + ".json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+papers.addEventListener("click", event => {
+  const button = event.target.closest("[data-index]");
+  if (button) openCase(Number(button.dataset.index));
+});
+paper.addEventListener("click", event => {
+  const action = event.target.closest("[data-action]")?.dataset.action;
+  if (action === "previous") openCase(current - 1);
+  if (action === "next") openCase(current + 1);
+  if (action === "export") exportReview();
+});
+paper.addEventListener("change", event => {
+  if (event.target.tagName !== "SELECT") return;
+  const key = event.target.closest("[data-part]").dataset.part;
+  const item = queue[current].items.find(item => item.part === key);
+  const value = event.target.value;
+  saveEntry(item, {choice: value && value !== "hold" ? Number(value) : value});
+});
+paper.addEventListener("input", event => {
+  if (event.target.tagName !== "TEXTAREA") return;
+  const key = event.target.closest("[data-part]").dataset.part;
+  const item = queue[current].items.find(item => item.part === key);
+  saveEntry(item, {note: event.target.value});
+});
+addEventListener("hashchange", readHash);
+readHash();
+</script>
+</body>
+</html>

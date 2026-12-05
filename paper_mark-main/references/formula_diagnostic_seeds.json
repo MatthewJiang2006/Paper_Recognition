@@ -1,0 +1,62 @@
+[
+  {
+    "id": "s264_p1c2_b01",
+    "image": "outputs/scratch_formula/crops/s264_p1c2_b01.png",
+    "source": "outputs/anon100/blocks/s264_p1c2_b01.jpg",
+    "box": [
+      50,
+      145,
+      370,
+      205
+    ],
+    "gold_provisional": "0.75-0.1-0.15-0.35=0.15"
+  },
+  {
+    "id": "s152_p1c2_b01",
+    "image": "outputs/scratch_formula/crops/s152_p1c2_b01.png",
+    "source": "outputs/anon100/blocks/s152_p1c2_b01.jpg",
+    "box": [
+      25,
+      4,
+      520,
+      53
+    ],
+    "gold_provisional": "(1) 10\\times(0.01+n+0.035+m+0.01)=1, m=3n"
+  },
+  {
+    "id": "s96_p2c1_b02",
+    "image": "outputs/scratch_formula/crops/s96_p2c1_b02.png",
+    "source": "outputs/anon100/blocks/s96_p2c1_b02.jpg",
+    "box": [
+      190,
+      5,
+      640,
+      140
+    ],
+    "gold_provisional": "d=\\frac{|\\frac{8}{3}(6-2n)+4n-4|}{\\sqrt{(6-2n)^2+n^2}}=\\frac{|12-\\frac{4}{3}n|}{\\sqrt{5n^2-24n+36}}"
+  },
+  {
+    "id": "s376_p1c3_b02",
+    "image": "outputs/scratch_formula/crops/s376_p1c3_b02.png",
+    "source": "outputs/anon100/blocks/s376_p1c3_b02.jpg",
+    "box": [
+      235,
+      177,
+      370,
+      223
+    ],
+    "gold_provisional": "\\tan\\alpha=\\frac{\\sqrt{3}}{3}"
+  },
+  {
+    "id": "s208_p1c3_b03",
+    "image": "outputs/scratch_formula/crops/s208_p1c3_b03.png",
+    "source": "outputs/anon100/blocks/s208_p1c3_b03.jpg",
+    "box": [
+      430,
+      10,
+      570,
+      47
+    ],
+    "gold_provisional": "\\because a=b=2"
+  }
+]
