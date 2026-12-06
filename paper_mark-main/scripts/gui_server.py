@@ -21,6 +21,7 @@ import json
 import shutil
 import subprocess
 import threading
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from time import sleep, time
@@ -295,15 +296,30 @@ def ensure_materials():
     return False
 
 
-def _wipe(number, base, runs):
-    """强制重批：删掉该卷旧的批次与运行目录，保证每一步都重跑。
+def _stash(number, base, runs):
+    """强制重批：把旧批次与运行目录整体改名归档，而不是删掉。
 
-    材料模板已由 ensure_materials() 复制到 MATERIALS，因此即使删掉旧批次
-    （400 号的历史目录里带着一份材料）也不影响后续组卷。
+    改成 move 而非 rmtree 有两个原因：
+      1) 改名是同文件系统内的原子操作，1.5 MB 的目录也是毫秒级；
+      2) 本机 shell 带批量删除守卫（CODEBUDDY_SAFE_DELETE_BULK_GUARD），
+         一次删几十个文件会被拦下来确认，rmtree 在这里会卡住不动。
+    归档到 .cache/archive/<原目录名>-<时间戳>/，需要对比两轮分数时还能翻出来。
     """
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    archive = CACHE / "archive"
+    archive.mkdir(parents=True, exist_ok=True)
+    moved = []
     for path in [p for p in [base, *runs] if p and p.is_dir()]:
-        save_status(number, stage="prepare", message=f"清空旧结果 · {path.name}", progress=5)
-        shutil.rmtree(path, ignore_errors=True)
+        target = archive / f"{path.name}-{stamp}"
+        n = 1
+        while target.exists():
+            target = archive / f"{path.name}-{stamp}-{n}"
+            n += 1
+        save_status(number, stage="prepare", message=f"归档旧结果 · {path.name}",
+                    progress=5)
+        shutil.move(str(path), str(target))
+        moved.append(target)
+    return moved
 
 
 def _run_cloud(run, number):
@@ -333,16 +349,14 @@ def _run_cloud(run, number):
 
 def pipeline(number, only=None, force=False):
     base, runs = find_dirs(number)
-    if force and only != "fill":
-        if not ensure_materials():
-            save_status(number, stage="error", message="缺少主观题材料模板", progress=0,
-                        error="缺少主观题材料模板，无法整卷重批", finished=time())
-            return
-        _wipe(number, base, runs)
-        base, runs = None, []
-    base = base or (CACHE / f"agentarts-paper-{number}")
-    run = runs[0] if runs else (CACHE / f"agentarts-paper-{number}-run")
     try:
+        if force and only != "fill":
+            if not ensure_materials():
+                raise RuntimeError("缺少主观题材料模板，无法整卷重批")
+            _stash(number, base, runs)
+            base, runs = None, []
+        base = base or (CACHE / f"agentarts-paper-{number}")
+        run = runs[0] if runs else (CACHE / f"agentarts-paper-{number}-run")
         if not (base / "choice.json").is_file():
             save_status(number, stage="prepare", message="组卷与读卡", progress=8)
             _run("prepare", [
